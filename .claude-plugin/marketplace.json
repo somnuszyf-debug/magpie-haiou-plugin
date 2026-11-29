@@ -7,7 +7,7 @@
     {
       "name": "magpie-haiou-plugin",
       "source": ".",
-      "description": "海鸥工坊 (Seagull Workshop) 全量技能：334 个技能目录、正文逐字节保留。"
+      "description": "海鸥工坊 (Seagull Workshop) 全量技能：335 个技能目录（334 个正文逐字节保留 + 1 个 REA extras）。"
     }
   ]
 }

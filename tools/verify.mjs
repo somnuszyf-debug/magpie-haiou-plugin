@@ -22,6 +22,7 @@ import { RENAMES, groupBySkill, sha256, splitNested } from './lib/skills.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
+const EXTRAS = path.join(ROOT, 'extras', 'skills');
 
 function fail(message) {
   console.error(`verify: ${message}`);
@@ -69,7 +70,9 @@ function verifyAgainstRecord() {
     if (!fs.existsSync(path.join(skillsDir, skill))) problems.push(`recorded skill is gone: ${skill}`);
   }
 
-  console.log(`verify: ${Object.keys(record.skills ?? {}).length} skills recorded, ${onDisk.size} files on disk`);
+  const recorded = Object.keys(record.skills ?? {}).length;
+  const extra = Object.values(record.skills ?? {}).filter((s) => s?.tag === 'extras').length;
+  console.log(`verify: ${recorded} skills recorded (${recorded - extra} from the release, ${extra} extras), ${onDisk.size} files on disk`);
   console.log(`verify: ${checked} SKILL.md digests matched against upstream.json`);
   if (problems.length) {
     for (const p of problems.slice(0, 25)) console.error(`  ${p}`);
@@ -105,6 +108,11 @@ function verifyAgainstExe(exe) {
   }
 
   const actual = walk(path.join(ROOT, 'skills'));
+  // extras/skills is this plugin's own, not the release's: it is compared
+  // against upstream.json above, never against the executable.
+  const extras = new Set(
+    fs.existsSync(EXTRAS) ? fs.readdirSync(EXTRAS).filter((n) => fs.statSync(path.join(EXTRAS, n)).isDirectory()) : [],
+  );
   const problems = [];
   let renamed = 0;
   let same = 0;
@@ -133,10 +141,11 @@ function verifyAgainstExe(exe) {
   }
 
   for (const rel of actual.keys()) {
+    if (extras.has(rel.split('/')[0])) continue;
     if (!expected.has(rel)) problems.push(`extra: ${rel}`);
   }
 
-  console.log(`verify: ${expected.size} files from upstream, ${actual.size} in skills/`);
+  console.log(`verify: ${expected.size} files from upstream, ${actual.size} in skills/ (${extras.size} extras excluded)`);
   console.log(`verify: ${same} identical, ${renamed} differ only in the frontmatter name line`);
   if (problems.length) {
     for (const p of problems.slice(0, 25)) console.error(`  ${p}`);

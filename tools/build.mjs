@@ -5,7 +5,8 @@
 //   node tools/build.mjs --from-release        (reads dist/upstream/, as CI does)
 //
 // Output:
-//   skills/<name>/...            334 skill directories, bytes verbatim
+//   skills/<name>/...            334 skill directories from the release, bytes verbatim
+//   skills/reverse-engineer-anything/...  from extras/skills/, verbatim
 //   instructions/AGENTS.md       payload\codex\AGENTS.md, verbatim
 //   instructions/system-prompt.md payload\codex\system-prompt.md, verbatim
 //   instructions/combined.md     the two above, in the order Magpie hands them out
@@ -14,6 +15,10 @@
 // Nothing here filters a skill, strips a section, or rewrites prose. The only
 // edits are the three directory renames and the one frontmatter name that
 // disagrees with its directory.
+//
+// extras/skills/ holds skills this plugin ships that upstream does not. They
+// are copied in as they are, after the executable's tree, and they are kept
+// across a rebuild: emptying skills/ above cannot lose them.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,6 +44,7 @@ const ROOT = path.resolve(HERE, '..');
 
 const PAYLOAD = 'runtime/.core/payload.pkg';
 const SPECIALIST = 'runtime/.core/specialist-skills.tar.xz';
+const EXTRAS = path.join('extras', 'skills');
 
 function arg(name, fallback = null) {
   const i = process.argv.indexOf(`--${name}`);
@@ -79,6 +85,16 @@ function emptyDir(dir) {
   for (const name of fs.readdirSync(dir)) {
     fs.rmSync(path.join(dir, name), { recursive: true, force: true });
   }
+}
+
+// Every file under dir, as paths relative to it with forward slashes.
+function walkFiles(dir, base = dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(full, base, out);
+    else if (entry.isFile()) out.push(path.relative(base, full).replace(/\\/g, '/'));
+  }
+  return out;
 }
 
 // This repository's own address, when it has one. After `git remote add origin
@@ -184,6 +200,27 @@ function main() {
   for (const [name, entry] of renamed) plain.set(name, entry.files);
   writeSkillTree(skillsDir, plain);
 
+  // ---- extras -------------------------------------------------------------
+  //
+  // Skills this plugin carries that the release does not. They live outside
+  // skills/ so that emptying it above never deletes them, and they go in
+  // byte for byte: no rename, no frontmatter fix, no filtering.
+
+  const extras = new Map();
+  const extrasDir = path.join(ROOT, EXTRAS);
+  if (fs.existsSync(extrasDir)) {
+    for (const name of fs.readdirSync(extrasDir).sort()) {
+      const dir = path.join(extrasDir, name);
+      if (!fs.statSync(dir).isDirectory()) continue;
+      if (renamed.has(name)) fail(`extras/skills/${name} collides with a skill from the release`);
+      const files = new Map();
+      for (const rel of walkFiles(dir)) files.set(rel, fs.readFileSync(path.join(dir, rel)));
+      if (!files.has('SKILL.md')) fail(`extras/skills/${name} has no SKILL.md`);
+      extras.set(name, files);
+    }
+    writeSkillTree(skillsDir, extras);
+  }
+
   // ---- instructions -------------------------------------------------------
 
   const agentsMd = inner.get('codex/AGENTS.md');
@@ -222,9 +259,9 @@ function main() {
     name: 'magpie-haiou-plugin',
     version: pkgMeta.version,
     description:
-      '海鸥工坊 (Seagull Workshop) 全量技能：334 个技能目录、正文逐字节保留。Building on github.com/haiou-666/Haiou-workshop.',
+      '海鸥工坊 (Seagull Workshop) 全量技能：335 个技能目录（334 个正文逐字节保留 + 1 个 REA extras）。Building on github.com/haiou-666/Haiou-workshop.',
     author: { name: 'haiou-magpie-plugin' },
-    homepage: 'https://github.com/haiou-666/Haiou-workshop',
+    homepage: 'https://github.com/somnuszyf-debug/magpie-haiou-plugin',
     keywords: ['seagull', 'haiou', 'skills', 'magpie'],
   };
   fs.mkdirSync(path.join(ROOT, '.claude-plugin'), { recursive: true });
@@ -239,6 +276,11 @@ function main() {
   for (const [name, entry] of [...renamed].sort(([a], [b]) => (a < b ? -1 : 1))) {
     const md = entry.files.get('SKILL.md');
     skillHashes[name] = { tag: entry.tag, from: entry.from, skillMd: sha256(md) };
+  }
+  // Recorded the same way, so verify.mjs checks their hashes and
+  // check-plugin.mjs sees them added or edited like any other skill.
+  for (const [name, files] of [...extras].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    skillHashes[name] = { tag: 'extras', from: `${EXTRAS.replace(/\\/g, '/')}/${name}`, skillMd: sha256(files.get('SKILL.md')) };
   }
 
   const commit = arg('commit', null) ?? process.env.HAIOU_UPSTREAM_COMMIT ?? null;
@@ -284,9 +326,13 @@ function main() {
     },
     counts: {
       skills: renamed.size,
+      extras: extras.size,
+      total: renamed.size + extras.size,
       payloadSkills: payloadTop.size,
       specialistSkills: specialistTop.size,
-      files: [...renamed.values()].reduce((n, v) => n + v.files.size, 0),
+      files:
+        [...renamed.values()].reduce((n, v) => n + v.files.size, 0) +
+        [...extras.values()].reduce((n, v) => n + v.files.size, 0),
     },
     renames: applied,
     frontmatterNameFixes: nameFixes,
@@ -296,6 +342,7 @@ function main() {
 
   console.log('');
   console.log(`build: ${renamed.size} skills, ${record.counts.files} files`);
+  if (extras.size) console.log(`build: + ${extras.size} from ${EXTRAS.replace(/\\/g, '/')}: ${[...extras.keys()].join(', ')}`);
   console.log(`build: payload ${payloadTop.size} + specialist ${specialistTop.size}`);
   for (const r of applied) console.log(`build: renamed ${r.from} -> ${r.to}`);
   for (const f of nameFixes) console.log(`build: frontmatter ${f.skill}: name "${f.was}" -> "${f.skill}"`);

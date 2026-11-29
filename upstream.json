@@ -38,7 +38,9 @@
     "skills": 334,
     "payloadSkills": 84,
     "specialistSkills": 250,
-    "files": 921
+    "files": 928,
+    "extras": 1,
+    "total": 335
   },
   "renames": [
     {
@@ -1464,6 +1466,11 @@
       "tag": "specialist",
       "from": "specialist/report-writing",
       "skillMd": "66d62b958accd69c84cd1d84d9e15bc3587c5f5123e50a4a29040e34b3f5fe5d"
+    },
+    "reverse-engineer-anything": {
+      "tag": "extras",
+      "from": "extras/skills/reverse-engineer-anything",
+      "skillMd": "fbcd39d6abe803cf7aa49c1880815bc8e22ba2af87a23681944f687bb7629eb1"
     },
     "reverse-engineering": {
       "tag": "payload",

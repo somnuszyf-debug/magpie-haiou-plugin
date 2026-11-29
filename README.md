@@ -30,25 +30,36 @@ Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magp
 
 | 内容 | 数量 | 落在哪 |
 |---|---|---|
-| 技能目录 | 334 | `library/skills/<名字>/`，再由 Magpie 分发到各 agent |
+| 技能目录 | 335 | `library/skills/<名字>/`，再由 Magpie 分发到各 agent |
 | 共享指令 | 1 份 | `library/instructions.md`，由 4 个 agent 共享 |
-| 上游溯源 | 921 个文件的哈希 | `upstream.json` |
+| 上游溯源 | 928 个文件的哈希 | `upstream.json` |
 
-334 个技能 = payload 84 个 + specialist 250 个，全部在列。
+335 个技能 = 上游 payload 84 个 + specialist 250 个，加本插件补充的 `reverse-engineer-anything` 1 个，全部在列。
+
 其中 17 个 `seagull-*`、`game-hacking`、`mobile-competitive-game-security`
 这些上一版被硬排除的，这次一个不少。
+
+`reverse-engineer-anything`（REA）原本不在上游发布物里——上游 334 个技能目录没有它，
+上游 README 提到的 REA 指的是外部工具 `npx -y rea-agents`，不是技能目录。
+本插件把它作为 `extras/skills/reverse-engineer-anything` 逐字节附带，作为第 335 个技能安装，
+因此它和其余技能同属一个组头、能被一次全选、能分发给任何 agent；
+本机原先那条没有 bundle 的同名副本会在安装时进备份并被插件副本替换。
 
 默认分发给 `claude`、`claude-desktop`、`codex`、`dsh`、`workbuddy`；
 共享指令给 `claude`、`codex`、`dsh`、`workbuddy`（`claude-desktop` 的指令存在它自己的账号设置里，Magpie 会拒绝）。
 
-334 个技能在 Library 页归到一个叫 `haiou` 的组头下，组头下面仍是
+335 个技能在 Library 页归到一个组头下，组头下面仍是
 `competition / ctf / hunt / offensive / recon / reverse / seagull / wordpress / wp / 其他`
-这 10 个分区。组头一次点「全部」或某个 agent 的 chip，就是这 334 个技能全给；
+这 10 个分区。组头一次点「全部」或某个 agent 的 chip，就是这 335 个技能全给；
 每个分区自己也有「全部」和 chip，可以只给一个分区。
 
-实现方式是给这 334 条记录写 `library.json` 的 `from: "haiou"`，不写 `skillGroups`：
+实现方式是给这 335 条记录写 `library.json` 的 `from: "somnuszyf-debug/magpie-haiou-plugin"`，不写 `skillGroups`：
 Magpie 只会把「按来源」的组拆成上面那些分区，用户自建组会被拍平成一长条，
 所以组头用 `from` 而不是 `skillGroups`。只改数据，不改 Magpie 本体，升级也不丢。
+
+组头文字就是 `from` 的值，也就是插件仓库名 `somnuszyf-debug/magpie-haiou-plugin`：
+Magpie 拿同一个字段既当组名、又当组头 GitHub 按钮的地址，写死为 `haiou` 会让按钮跳到
+`github.com/haiou`（装不了）。所以这里选按钮正确，组头显示仓库名。
 
 想只给部分 agent：
 
@@ -174,9 +185,9 @@ node tools\selftest.mjs                                 # 更新检查的三条�
 
 | 项 | 结果 |
 |---|---|
-| 技能目录 | 334 |
-| 文件总数 | 921 |
-| 与二进制逐字节一致 | 919 |
+| 技能目录 | 335 |
+| 文件总数 | 928 |
+| 与二进制逐字节一致 | 921 |
 | 仅差 frontmatter `name:` 一行 | 2 |
 
 那 2 个不是删改正文，是**目录名和 frontmatter 对不上**——Magpie 用目录名识别技能，
@@ -223,7 +234,7 @@ node tools\selftest.mjs                                 # 更新检查的三条�
 Magpie 没有 `library plugin rm`，所以卸载是「改 `library.json` + 把目录挪进备份」。
 如果改索引失败，脚本会把目录**原样挪回去**——因为「目录没了但索引还在」会让所有 agent 的软链全断。
 
-`reverse-engineer-anything` 是 REA 插件自带的，不是本插件的东西，卸载不会碰它。
+`reverse-engineer-anything` 已作为本插件的 extras 技能（第 335 个）安装，卸载会一起进备份。
 
 ---
 
@@ -231,7 +242,7 @@ Magpie 没有 `library plugin rm`，所以卸载是「改 `library.json` + 把�
 
 ```text
 .claude-plugin/plugin.json   Magpie 认的插件清单
-skills/<名字>/SKILL.md       334 个技能，正文逐字节来自上游
+skills/<名字>/SKILL.md       335 个技能（334 个正文逐字节来自上游 + 1 个 extras）
 instructions/
   AGENTS.md                  payload\codex\AGENTS.md，原样
   system-prompt.md           payload\codex\system-prompt.md，原样

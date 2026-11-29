@@ -27,6 +27,11 @@
 //
 // --remove takes both away: no "from" is written back, no group is kept.
 //
+// A skill the plugin ships that Magpie did not mark with its bundle (an import
+// that skipped it because the library already had one by that name) is still
+// the plugin's: it is named in the plugin's record, so it is stamped with the
+// same heading instead of being left behind in "On this computer".
+//
 // The heading is also the address the page's GitHub button opens, so it is the
 // plugin's own repository: --repo, else pluginRepo in upstream.json, else this
 // checkout's git origin. It is never the upstream workshop the skills came
@@ -124,7 +129,10 @@ try {
 record.skills = Array.isArray(record.skills) ? record.skills : [];
 const groups = Array.isArray(record.skillGroups) ? record.skillGroups : [];
 
-const owned = record.skills.filter((s) => s.bundle === pluginName);
+const declared = new Set(
+  (record.plugins || []).filter((p) => p?.name === pluginName).flatMap((p) => p.skills || []),
+);
+const owned = record.skills.filter((s) => s.bundle === pluginName || declared.has(s.name));
 const names = owned.map((s) => s.name).sort((a, b) => a.localeCompare(b));
 
 if (names.length === 0) fail(`no skills carry "bundle": "${pluginName}"`);
