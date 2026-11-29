@@ -1,0 +1,56 @@
+<#
+  One-line installer: fetch this plugin's repository, then run its install.ps1.
+
+  This is the file to publish at a short URL. It is deliberately tiny and has no
+  logic beyond "get the repository, hand over" so that the real installer stays
+  reviewable in one place.
+
+  Usage (PowerShell):
+    irm <raw url of this file> | iex
+    # or, with a pinned ref:
+    $env:HAIOU_REF = 'v4.29.11'; irm <raw url> | iex
+    # keep the checkout somewhere else:
+    $env:HAIOU_CLONE = 'D:\tools\haiou-magpie'
+    # only the skills, no shared instructions:
+    $env:HAIOU_ARGS = '-SkillsOnly'
+#>
+
+$ErrorActionPreference = 'Stop'
+
+$repo = if ($env:HAIOU_REPO) { $env:HAIOU_REPO } else { 'https://github.com/somnuszyf-debug/magpie-haiou-plugin' }
+$ref = if ($env:HAIOU_REF) { $env:HAIOU_REF } else { 'main' }
+$clone = if ($env:HAIOU_CLONE) { $env:HAIOU_CLONE } else { Join-Path $env:LOCALAPPDATA 'haiou-magpie\plugin' }
+$extra = $env:HAIOU_ARGS
+
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    throw 'git is required. Install git, or download the repository as a zip and run install.ps1 from it.'
+}
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+    throw 'node is required (the integrity check and library edits are Node scripts). Install Node.js 18 or newer.'
+}
+
+Write-Host "== fetching $repo ($ref)" -ForegroundColor Cyan
+if (Test-Path -LiteralPath (Join-Path $clone '.git')) {
+    & git -C $clone fetch --quiet --depth 1 origin $ref
+    if ($LASTEXITCODE -ne 0) { throw "git fetch failed in $clone" }
+    & git -C $clone checkout --quiet FETCH_HEAD
+    if ($LASTEXITCODE -ne 0) { throw "git checkout failed in $clone" }
+}
+else {
+    if (Test-Path -LiteralPath $clone) { throw "$clone exists and is not a git checkout; move it away first" }
+    New-Item -ItemType Directory -Force -Path (Split-Path $clone) | Out-Null
+    & git clone --quiet --depth 1 --branch $ref $repo $clone
+    if ($LASTEXITCODE -ne 0) { throw "git clone failed: $repo ($ref)" }
+}
+
+$install = Join-Path $clone 'install.ps1'
+if (-not (Test-Path -LiteralPath $install)) { throw "no install.ps1 in $clone — wrong repository?" }
+
+Write-Host "== running $install" -ForegroundColor Cyan
+if ($extra) {
+    & $install $extra.Split(' ') | Out-Host
+}
+else {
+    & $install | Out-Host
+}
+exit $LASTEXITCODE

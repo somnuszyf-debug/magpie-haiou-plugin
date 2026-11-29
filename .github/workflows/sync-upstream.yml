@@ -1,0 +1,93 @@
+name: sync upstream
+
+# Rebuild this plugin whenever the 海鸥工坊 release actually changes.
+#
+# The trigger is the payload hashes inside the newest executable, not the commit
+# id: upstream also commits README edits and duplicate uploads, and neither is a
+# new skill release. tools/check-upstream.mjs answers that question and exits 10
+# when a rebuild is due, so this job does nothing on the runs that matter least.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # once a day, off the hour
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even when the payload hashes are unchanged'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Is there a new payload?
+        id: check
+        shell: pwsh
+        run: |
+          $raw = node tools/check-upstream.mjs --json
+          if ($LASTEXITCODE -eq 1) { $raw | Out-Host; throw 'check-upstream failed' }
+          $raw | Out-Host
+          # node prints the JSON over several lines, so $raw is a string array;
+          # ConvertFrom-Json needs the whole text at once.
+          $info = ($raw -join "`n") | ConvertFrom-Json
+          $behind = ($info.status -eq 'behind') -or ('${{ inputs.force }}' -eq 'true')
+          "behind=$($behind.ToString().ToLower())"   >> $env:GITHUB_OUTPUT
+          "commit=$($info.head)"                      >> $env:GITHUB_OUTPUT
+
+      - name: Fetch the newest release
+        if: steps.check.outputs.behind == 'true'
+        id: fetch
+        shell: pwsh
+        run: |
+          $json = node tools/fetch-upstream.mjs --commit ${{ steps.check.outputs.commit }}
+          $info = ($json | Select-Object -Last 1) | ConvertFrom-Json
+          "commit=$($info.commit)" >> $env:GITHUB_OUTPUT
+          "sha256=$($info.sha256)" >> $env:GITHUB_OUTPUT
+
+      - name: Rebuild the skill tree
+        if: steps.check.outputs.behind == 'true'
+        shell: pwsh
+        run: |
+          node tools/build.mjs --from-release --commit ${{ steps.check.outputs.commit }}
+          if ($LASTEXITCODE -ne 0) { throw 'build failed' }
+
+      - name: Verify it byte for byte
+        if: steps.check.outputs.behind == 'true'
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\haiou-magpie\upstream" -Filter '*.exe' |
+            Sort-Object Length -Descending | Select-Object -First 1
+          node tools/verify.mjs --exe $exe.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'the tree does not match the executable' }
+          node tools/selftest.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'selftest failed' }
+
+      - name: Commit the new build
+        if: steps.check.outputs.behind == 'true'
+        shell: pwsh
+        run: |
+          git config user.name  'haiou-magpie-bot'
+          git config user.email 'haiou-magpie-bot@users.noreply.github.com'
+          git add -A skills instructions upstream.json .claude-plugin
+          if (git diff --cached --quiet) {
+            Write-Host 'nothing changed on disk; nothing to commit'
+            exit 0
+          }
+          $version = (Get-Content upstream.json -Raw | ConvertFrom-Json).version
+          $short = '${{ steps.check.outputs.commit }}'.Substring(0, 8)
+          git commit -m "sync: 海鸥工坊 $version ($short)"
+          git push

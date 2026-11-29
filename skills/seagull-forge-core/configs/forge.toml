@@ -1,0 +1,42 @@
+# Seagull Forge local configuration.
+# Copy to forge.local.toml and edit paths for your machine.
+
+[package]
+# Directory containing PACKAGE.json, codex/ and skills/.
+# Leave empty to auto-detect ~/.codex or a decrypted Seagull payload.
+root = ""
+auto_detect = true
+
+[context]
+# Reserve tokens for the model response and tool output.
+reserve_output_tokens = 12000
+# Soft ceiling. The compiler also respects each model profile's context window.
+max_prompt_tokens = 120000
+max_skills = 8
+include_full_skill_body = false
+include_global_agents = true
+
+[router]
+# Minimum score before a skill is attached by the router.
+skill_threshold = 3
+# Always include these root skills.
+always_skills = ["seagull-auto-ops"]
+
+[session]
+database = "state/forge.sqlite3"
+history_turns = 12
+summary_chars = 6000
+
+[observability]
+jsonl = "logs/forge-trace.jsonl"
+langfuse_enabled = false
+
+[sandbox]
+mode = "local"
+timeout_seconds = 20
+max_output_chars = 20000
+allow_network = false
+
+[release]
+sign_with_cosign = false
+scan_with_gitleaks = false

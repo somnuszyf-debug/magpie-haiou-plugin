@@ -1,0 +1,257 @@
+# 海鸥工坊 → Magpie 全量插件
+
+把 [海鸥工坊（Seagull Workshop）](https://github.com/haiou-666/Haiou-workshop) 的**全部**技能，
+装进 [Magpie](https://github.com/rtk-ai/magpie) 的 Library，让本机所有 agent 共享。
+
+**一个技能都没少，一个字都没删。** 详见 [零删减证明](#零删减证明)。
+
+---
+
+## 一句话安装
+
+```powershell
+irm https://raw.githubusercontent.com/somnuszyf-debug/magpie-haiou-plugin/main/install.ps1.bootstrap | iex
+```
+
+或者克隆下来自己跑：
+
+```powershell
+git clone https://github.com/somnuszyf-debug/magpie-haiou-plugin
+cd magpie-haiou-plugin
+.\install.ps1
+```
+
+前置：Windows PowerShell 5.1 或更高、Node.js 18+、git。
+Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magpie <路径>`。
+
+---
+
+## 装了什么
+
+| 内容 | 数量 | 落在哪 |
+|---|---|---|
+| 技能目录 | 334 | `library/skills/<名字>/`，再由 Magpie 分发到各 agent |
+| 共享指令 | 1 份 | `library/instructions.md`，由 4 个 agent 共享 |
+| 上游溯源 | 921 个文件的哈希 | `upstream.json` |
+
+334 个技能 = payload 84 个 + specialist 250 个，全部在列。
+其中 17 个 `seagull-*`、`game-hacking`、`mobile-competitive-game-security`
+这些上一版被硬排除的，这次一个不少。
+
+默认分发给 `claude`、`claude-desktop`、`codex`、`dsh`、`workbuddy`；
+共享指令给 `claude`、`codex`、`dsh`、`workbuddy`（`claude-desktop` 的指令存在它自己的账号设置里，Magpie 会拒绝）。
+
+334 个技能在 Library 页归到一个叫 `haiou` 的组头下，组头下面仍是
+`competition / ctf / hunt / offensive / recon / reverse / seagull / wordpress / wp / 其他`
+这 10 个分区。组头一次点「全部」或某个 agent 的 chip，就是这 334 个技能全给；
+每个分区自己也有「全部」和 chip，可以只给一个分区。
+
+实现方式是给这 334 条记录写 `library.json` 的 `from: "haiou"`，不写 `skillGroups`：
+Magpie 只会把「按来源」的组拆成上面那些分区，用户自建组会被拍平成一长条，
+所以组头用 `from` 而不是 `skillGroups`。只改数据，不改 Magpie 本体，升级也不丢。
+
+想只给部分 agent：
+
+```powershell
+.\install.ps1 -Agents codex,claude
+.\install.ps1 -SkillsOnly        # 只装技能，不碰共享指令
+.\install.ps1 -WhatIf            # 只打印计划，什么都不改
+```
+
+只重建分组、不重装（例如手工把技能拆出组之后）：
+
+```powershell
+node tools\group-skills.mjs --lib "$env:USERPROFILE\.config\magpie\library.json"
+node tools\group-skills.mjs --lib "$env:USERPROFILE\.config\magpie\library.json" --remove
+```
+
+改完 `library.json` 需要 `magpie library sync`（或重启 Magpie）才会刷新页面。
+
+---
+
+## 怎么感知上游更新
+
+**比的是 exe 里两份负载的 SHA-256，不是 commit，也不是 tag。**
+
+原因：上游经常只改 README、或者重复上传同一个 exe。按 commit 判断会天天报「有新版本」，
+按负载哈希判断只在你真的换了技能时才报。
+
+```powershell
+.\update.ps1 -CheckOnly
+```
+
+| 退出码 | 含义 |
+|---|---|
+| `0` | 已是最新 |
+| `10` | 上游有新负载，该重建了 |
+| `1` | 出错 |
+
+三种状态：
+
+```text
+current       记录的 commit == 上游 HEAD，秒回，不联网下载
+same-payload  commit 变了但负载没变 → 记住这个 commit，下次不再下载
+behind        负载真变了 → 退出码 10
+```
+
+`same-payload` 的结果记在 `.upstream-seen.json`（只留最近 20 个 commit），
+所以上游改 README 不会让你每次都下 20 MB。
+
+真的更新：
+
+```powershell
+.\update.ps1              # 检查 → 拉取 → 重建 → 逐字节校验 → 安装
+.\update.ps1 -Force       # 负载没变也强制重建
+.\update.ps1 -NoInstall   # 只重建和校验，不动库
+```
+
+### 仓库侧自动同步
+
+`.github/workflows/sync-upstream.yml` 每天跑一次：
+`check-upstream` 退出 10 才 `fetch → build → verify → commit`，否则整条流水线什么都不做。
+也可以手动 `workflow_dispatch` 并勾 `force`。
+
+这样别人 `git pull` 就能拿到最新技能，不需要自己在本地跑构建。
+
+---
+
+## 装给别人用：四条路径
+
+先说结论：**Magpie 没有 `plugin update`。** 更新只有一个动作——
+用**同一个 git 地址、同一个插件名**再 `import` 一次，它会原地替换。
+
+`magpie library skill update <名字>` 对插件里的技能无效，实测输出是
+`isn't from GitHub or a git repository; it's kept as it is`；
+`library skill auto-update on` 对它们同样无效。这不是配置问题，是插件技能的来源类型决定的。
+
+| 路径 | 前提 | 安装命令 | 能感知插件更新 |
+|---|---|---|---|
+| ① 别人装你发布的仓库 | 你把仓库推到 GitHub | `magpie library plugin import https://github.com/somnuszyf-debug/magpie-haiou-plugin agents=claude,codex,dsh,workbuddy` | 能，`check-plugin` 零配置 |
+| ② 对方从源码装 | 对方 clone 了这个仓库 | `.\install.ps1 -FromGit` | 能，source 记成 git 地址 |
+| ③ 对方只有文件夹 | 拷一个目录过去 | `magpie library plugin import <文件夹> agents=…` | 不能，`check-plugin` 报 `unknown` |
+| ④ 官方市场上架 | — | 目前做不到，见下 | — |
+
+### 为什么官方市场不收
+
+`magpie-community/plugins` 的 `index.json` 共 120 个包，`kind` 只有
+`agent` / `gateway` / `middleware` / `opencode-*-auth` / `page` / `tools`——
+**没有 `skills` 这一种**。纯技能包进不了官方市场，所以只能走 ①②③。
+
+如果你的仓库根目录同时有 `.claude-plugin/plugin.json` 和 `.claude-plugin/marketplace.json`，
+Magpie 会把仓库当成「只有一个插件的市场」，`import` 依然可用；本仓库两个都放了。
+
+### 插件名必须永久固定
+
+实测：不同插件名 + 相同技能名 → Magpie 给技能加前缀 `<插件名>-<技能名>`，
+`$seagull-reverse` 这类引用立刻全断。所以 **`plugin.json` 里的 `name` 一旦发布就不能改**。
+本仓库固定为 `magpie-haiou-plugin`。
+
+### 三条命令的含义
+
+```powershell
+.\update.ps1 -CheckOnly        # 海鸥上游有没有新技能（比 payload 哈希）
+.\update.ps1 -CheckInstalled   # Magpie 里装的那份，比这个仓库旧不旧
+.\update.ps1                   # 拉上游 → 重建 → 逐字节校验 → 安装
+```
+
+`-CheckInstalled` 的退出码同样是 `0` 当前 / `10` 落后 / `1` 出错。
+它靠 Magpie 记录的 `source` 判断去哪比对；用路径装的（路径 ③）会明确告诉你比不了，
+而不是假装「已是最新」。
+
+---
+
+## 零删减证明
+
+任何人可以自己验，不信任这个仓库的说法：
+
+```powershell
+node tools\verify.mjs                                   # 对 upstream.json 逐文件校验
+node tools\verify.mjs --exe <你下载的海鸥工坊.exe>        # 直接从二进制重算再比
+node tools\selftest.mjs                                 # 更新检查的三条行为自检
+```
+
+当前构建的实测结果：
+
+| 项 | 结果 |
+|---|---|
+| 技能目录 | 334 |
+| 文件总数 | 921 |
+| 与二进制逐字节一致 | 919 |
+| 仅差 frontmatter `name:` 一行 | 2 |
+
+那 2 个不是删改正文，是**目录名和 frontmatter 对不上**——Magpie 用目录名识别技能，
+不改就会在列表里显示成别的名字：
+
+| 目录 | frontmatter 原名 | 改成 |
+|---|---|---|
+| `solve-challenge` | `逆向总控` | `solve-challenge` |
+| `reverse-engineering-specialist` | `reverse-engineering` | `reverse-engineering-specialist` |
+
+外加一处**目录改名**（内容不动）：`specialist/reverse-engineering` → `reverse-engineering-specialist`，
+因为 payload 里已经有一个 `reverse-engineering`，Magpie 一个名字只能放一个目录。
+
+全部改动都记在 `upstream.json` 的 `renames` / `frontmatterNameFixes` 里。
+
+---
+
+## 关掉 ≠ 删除
+
+在 Magpie 里给某个 agent 关东西，**默认不动库里的文件**：
+
+| 你想做的 | 命令 | 会不会删 |
+|---|---|---|
+| 某 agent 不要某个技能 | `magpie library skill agents <名字> none` | 不删，只取消勾选 |
+| 只在这台机器关掉 | `magpie library skill off-here <名字>` | 不删，且 `sync` 不会把它又打开 |
+| 临时撤下 MCP | `magpie library mcp off <名字>` | 不删，设置留着；`mcp on` 原样恢复 |
+| 共享指令给谁 | `magpie library instructions agents <a,b…>` | 全库只有一份，只决定谁拿 |
+| 撤掉 `haiou` 组头 | `node tools\group-skills.mjs --lib … --remove` | 不删技能，只是回到按来源分组 |
+| 真删技能 | `magpie library skill rm <名字>` | 先进 Magpie 备份；`--no-backup` 才真删 |
+| 真删 MCP | `magpie library mcp rm <名字>` | 才真删 |
+
+共享指令只有**一份**，没有 per-agent 指令。想给某个 agent 单独的人设，只能在那个 agent 自己的配置里写。
+
+---
+
+## 卸载
+
+```powershell
+.\uninstall.ps1                  # 插件 + 技能进备份，恢复装之前的共享指令
+.\uninstall.ps1 -KeepInstructions
+.\uninstall.ps1 -WhatIf          # 先演练
+```
+
+Magpie 没有 `library plugin rm`，所以卸载是「改 `library.json` + 把目录挪进备份」。
+如果改索引失败，脚本会把目录**原样挪回去**——因为「目录没了但索引还在」会让所有 agent 的软链全断。
+
+`reverse-engineer-anything` 是 REA 插件自带的，不是本插件的东西，卸载不会碰它。
+
+---
+
+## 目录结构
+
+```text
+.claude-plugin/plugin.json   Magpie 认的插件清单
+skills/<名字>/SKILL.md       334 个技能，正文逐字节来自上游
+instructions/
+  AGENTS.md                  payload\codex\AGENTS.md，原样
+  system-prompt.md           payload\codex\system-prompt.md，原样
+  combined.md                上面两份按 Magpie 发放顺序拼起来
+tools/
+  build.mjs                  从 exe 解出技能树
+  verify.mjs                 对 upstream.json 或对 exe 校验
+  check-upstream.mjs         上游变没变（退出码 10 = 变了）
+  check-plugin.mjs           库里装的那份比这个仓库旧不旧（退出码 10 = 旧了）
+  fetch-upstream.mjs         把最新 exe 抓到缓存目录
+  selftest.mjs               三条行为自检
+  library-edit.mjs           只改 library.json 索引，先写 .bak
+upstream.json                这份构建的来源和全部哈希
+install.ps1 / uninstall.ps1 / update.ps1
+```
+
+---
+
+## 给上游维护者
+
+如果海鸥官方愿意直接发一个 Magpie 能认的插件包，这个仓库的 `tools/build.mjs` 可以直接用：
+它只做「解包 → 提升嵌套技能 → 对齐 frontmatter 名字 → 写树」，不做任何内容判断。
+把 `RENAMES` 和 `alignFrontmatterName` 去掉就是纯逐字节导出。

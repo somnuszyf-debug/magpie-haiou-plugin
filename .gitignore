@@ -1,0 +1,14 @@
+# Built from the release executable, ~20 MB, cached under %LOCALAPPDATA%.
+dist/
+*.exe
+
+# check-upstream.mjs remembers which commits had identical payloads.
+.upstream-seen.json
+
+# library-edit.mjs writes this before it touches library.json.
+*.bak
+
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1739 @@
+{
+  "product": "Seagull Codex Open Source Edition",
+  "version": "4.29.11-oss",
+  "versionFile": "4.28.0-oss",
+  "builtAt": "2026-11-29T13:10:06.661Z",
+  "pluginRepo": "https://github.com/somnuszyf-debug/magpie-haiou-plugin",
+  "source": {
+    "repo": "https://github.com/haiou-666/Haiou-workshop",
+    "commit": "bc16ead396a6275ffc18f385d04ccc2d81620275",
+    "exe": "海鸥工坊.exe",
+    "exeSha256": "2eb68acf8a8e2261609318fd6b191d442b53c73f81a772f298f0418675444596"
+  },
+  "payloads": {
+    "payload.pkg": {
+      "bytes": 1977117,
+      "sha256": "cc8d72205b96a6aab473beebfab8f75cef50915382a8b5122a560f492c01d6ee"
+    },
+    "specialist-skills.tar.xz": {
+      "bytes": 2467648,
+      "sha256": "782c0d1b1b58905ef39ded9fe4d94d8f4f5fb094996e725ce09566561c0933ee"
+    }
+  },
+  "instructions": {
+    "AGENTS.md": {
+      "bytes": 127058,
+      "sha256": "f850df05bd17fdb8b15cabe7f2019b80897e2df54e9cbb6dd712f3e7e97fe218"
+    },
+    "system-prompt.md": {
+      "bytes": 10819,
+      "sha256": "19569a82f6b32e815f5de4448a91277d270c04e04509cdd25ee364db9c9405f3"
+    },
+    "combined.md": {
+      "bytes": 138224,
+      "sha256": "c5127abeb2bea66972d38da264e585794521a7553607ac129d9cb45ca784b74a"
+    }
+  },
+  "counts": {
+    "skills": 334,
+    "payloadSkills": 84,
+    "specialistSkills": 250,
+    "files": 921
+  },
+  "renames": [
+    {
+      "from": "specialist/reverse-engineering",
+      "to": "reverse-engineering-specialist",
+      "why": "the payload edition already ships reverse-engineering; Magpie keeps one directory per name, so the specialist copy takes the suffix",
+      "name": "reverse-engineering"
+    },
+    {
+      "from": "specialist/solve-challenge",
+      "to": "solve-challenge",
+      "why": "its frontmatter name is 逆向总控, and Magpie identifies a skill by its directory name",
+      "name": "solve-challenge"
+    }
+  ],
+  "frontmatterNameFixes": [
+    {
+      "skill": "reverse-engineering-specialist",
+      "was": "reverse-engineering"
+    },
+    {
+      "skill": "solve-challenge",
+      "was": "逆向总控"
+    }
+  ],
+  "skills": {
+    "401-403-bypass": {
+      "tag": "specialist",
+      "from": "specialist/401-403-bypass",
+      "skillMd": "ba4f7e27b999bceb2c8548d8df7f7831c3ee96fa6603a940a8bdf31e55db9db5"
+    },
+    "api-noauth-hunt": {
+      "tag": "specialist",
+      "from": "specialist/api-noauth-hunt",
+      "skillMd": "cc6115225131e44d8482709b40b76c479f72aad67d96f82e01aca703a6300ef2"
+    },
+    "api-security": {
+      "tag": "payload",
+      "from": "payload/api-security",
+      "skillMd": "b70c21ec75df6e292f5d6936a513bd39ea657d5ed33c4ab527d7904503f352df"
+    },
+    "apk-redteam-pipeline": {
+      "tag": "specialist",
+      "from": "specialist/apk-redteam-pipeline",
+      "skillMd": "9086eeb42fae7ab122e571ae9ad35821b596ca5d0ac2735019704783a4b26a53"
+    },
+    "apk-reverse": {
+      "tag": "payload",
+      "from": "payload/apk-reverse",
+      "skillMd": "188724d1bbebae183cbf76c33e5807c8167608050ba8cc42e677c9747a980753"
+    },
+    "asn-infrastructure-mapping": {
+      "tag": "specialist",
+      "from": "specialist/asn-infrastructure-mapping",
+      "skillMd": "c2f651e4a65414f1661e1bb9203d77f948c231dbaaaa7f8a52f4f5cf9e6842bb"
+    },
+    "attack-chain": {
+      "tag": "payload",
+      "from": "payload/attack-chain",
+      "skillMd": "101e3528ef77734fe6ab36090f45c3dfde67e21f9865c633269ad4f7a9b95970"
+    },
+    "attack-patterns-reference": {
+      "tag": "specialist",
+      "from": "specialist/attack-patterns-reference",
+      "skillMd": "d14f44ef10bab0318d43ee5afa3c4f507cb14352f5d5c8a911514be56374189a"
+    },
+    "bb-local-toolkit": {
+      "tag": "specialist",
+      "from": "specialist/bb-local-toolkit",
+      "skillMd": "8907fdcb27e5f9b4990ecc3b2386ba5f56619210cd326a86b4a2c6931d53129b"
+    },
+    "bb-methodology": {
+      "tag": "specialist",
+      "from": "specialist/bb-methodology",
+      "skillMd": "0aafb40f46650b85d61162d2c8b2632b8a1ecc6a2c72a85df8c67600feda92f3"
+    },
+    "binary-diff": {
+      "tag": "payload",
+      "from": "payload/binary-diff",
+      "skillMd": "7545b6634faff0c058ea4b00a0e773b19d241d20ca3b6e0995b6f61d25c58f20"
+    },
+    "browser-automation": {
+      "tag": "payload",
+      "from": "payload/browser-automation",
+      "skillMd": "359f22b357015b3f2961b6a9ce3e47a20f86ca09df9591ccdfbd800acbcb22f4"
+    },
+    "bug-bounty": {
+      "tag": "specialist",
+      "from": "specialist/bug-bounty",
+      "skillMd": "6f2436d562accd16964112832107a1bf64c4ecfc1f780ad6f1b878f6cd4f7374"
+    },
+    "bugcrowd-reporting": {
+      "tag": "specialist",
+      "from": "specialist/bugcrowd-reporting",
+      "skillMd": "bb745ee1cd8fdba8c867843ce9f3bbb979f8240231c1f4a3d9f1ae28e4c2629e"
+    },
+    "cache-attack": {
+      "tag": "specialist",
+      "from": "specialist/cache-attack",
+      "skillMd": "215a60f6663b88e8495ebf1ca6943ee18bc88fa86006cd596c520a0a44d6dfe3"
+    },
+    "cloud-iam-deep": {
+      "tag": "specialist",
+      "from": "specialist/cloud-iam-deep",
+      "skillMd": "4f507d4731b0bc45cded3cee407c37c456a6e5e0b9eef2fa720169809c563fff"
+    },
+    "cms-detection": {
+      "tag": "specialist",
+      "from": "specialist/cms-detection",
+      "skillMd": "8827b35ebdb0001fc5f7dc7f72830895abf9b1733b7ac393729fa12e6d715f67"
+    },
+    "competition-ad-certificate-abuse": {
+      "tag": "payload",
+      "from": "payload/competition-ad-certificate-abuse",
+      "skillMd": "0d97a881edd26954ca8d9a68302423486e0eef96a3c7b32eb1a3ea32bbddd510"
+    },
+    "competition-agent-cloud": {
+      "tag": "payload",
+      "from": "payload/competition-agent-cloud",
+      "skillMd": "ebbe63364b4c506a42d4cbf39ba2c841f06d55a55a26680710b6c8f143491929"
+    },
+    "competition-android-hooking": {
+      "tag": "payload",
+      "from": "payload/competition-android-hooking",
+      "skillMd": "04c7773ad808b845768f47390e9c3e1460ba89c72740f993af1e261b3344ed5b"
+    },
+    "competition-browser-persistence": {
+      "tag": "payload",
+      "from": "payload/competition-browser-persistence",
+      "skillMd": "4b3ae45f2210e45c24eb13204e7cf45e910fa496ac7731785d6b5f706ffe4cc8"
+    },
+    "competition-bundle-sourcemap-recovery": {
+      "tag": "payload",
+      "from": "payload/competition-bundle-sourcemap-recovery",
+      "skillMd": "ea5bcef54f5b23c0d11fd6c7a377b1a243ba83096209ae9230dce002bdce89e4"
+    },
+    "competition-cloud-metadata-path": {
+      "tag": "payload",
+      "from": "payload/competition-cloud-metadata-path",
+      "skillMd": "d2d32b94afa1a328205c9e8a55cae9768aa4c987c993e8dd171ea8bc87a5d48d"
+    },
+    "competition-container-runtime": {
+      "tag": "payload",
+      "from": "payload/competition-container-runtime",
+      "skillMd": "8791f384db177c734ed688a97e557c6ce3728afd3eccc62e3688759bb8c952fa"
+    },
+    "competition-crypto-mobile": {
+      "tag": "payload",
+      "from": "payload/competition-crypto-mobile",
+      "skillMd": "f68dff742d8d521f32be155b47f0a29d74e924b770e92bafb12bb82403f58480"
+    },
+    "competition-custom-protocol-replay": {
+      "tag": "payload",
+      "from": "payload/competition-custom-protocol-replay",
+      "skillMd": "e6ef9fdd98d594a28e118e54f68b0db4b4d2e25c3c0df491c4d0d819aa665f91"
+    },
+    "competition-dpapi-credential-chain": {
+      "tag": "payload",
+      "from": "payload/competition-dpapi-credential-chain",
+      "skillMd": "66bcdd12d871e3f26cb21116471a689969d97ad50c53363e2c9ad87e3e011191"
+    },
+    "competition-file-parser-chain": {
+      "tag": "payload",
+      "from": "payload/competition-file-parser-chain",
+      "skillMd": "9aca0d73d941a7169bb72152471def3e0d75c6d3e7221bd1779717204c09cd62"
+    },
+    "competition-firmware-layout": {
+      "tag": "payload",
+      "from": "payload/competition-firmware-layout",
+      "skillMd": "b03a04e1b78aef74a75a0ad141fa001749c083226dcaa1b72a275e2e8853cdca"
+    },
+    "competition-forensic-timeline": {
+      "tag": "payload",
+      "from": "payload/competition-forensic-timeline",
+      "skillMd": "27e707c68adff851ed7592f24185d1a68612ff56bd91b71067efd184397a2f71"
+    },
+    "competition-graphql-rpc-drift": {
+      "tag": "payload",
+      "from": "payload/competition-graphql-rpc-drift",
+      "skillMd": "bb94b5af48ae3c6013bf5a09795feb883104a6b1085731a563e2fc4366708fcf"
+    },
+    "competition-identity-windows": {
+      "tag": "payload",
+      "from": "payload/competition-identity-windows",
+      "skillMd": "a1a8b09d946cc16cdea11ab7be09a1fb83c0f206929a6ac84e34108972bc1a15"
+    },
+    "competition-ios-runtime": {
+      "tag": "payload",
+      "from": "payload/competition-ios-runtime",
+      "skillMd": "64fdf2e3b85332fbb6f30ea9f3817a37d4a3482181060fd3c7fecc6d8ba76747"
+    },
+    "competition-jwt-claim-confusion": {
+      "tag": "payload",
+      "from": "payload/competition-jwt-claim-confusion",
+      "skillMd": "667da378ecc5c39316169db0267805dbba8f3e04045fa6012faa9b512d627acf"
+    },
+    "competition-k8s-control-plane": {
+      "tag": "payload",
+      "from": "payload/competition-k8s-control-plane",
+      "skillMd": "b51f15b2ad49677e4ed4e981b0487d1636395235c652a0c7f11db54af5b7fc07"
+    },
+    "competition-kerberos-delegation": {
+      "tag": "payload",
+      "from": "payload/competition-kerberos-delegation",
+      "skillMd": "1529a5651ad632d65b045dcb3b43b03dd3758a6bee5d42d8260e168c69fc3f0f"
+    },
+    "competition-kernel-container-escape": {
+      "tag": "payload",
+      "from": "payload/competition-kernel-container-escape",
+      "skillMd": "7094cb059cc50dc538fe7c191382a3b5dd5871dd3f98a549ddb33455c769e6b0"
+    },
+    "competition-linux-credential-pivot": {
+      "tag": "payload",
+      "from": "payload/competition-linux-credential-pivot",
+      "skillMd": "4d6c2d9eb899eafb2f605a14987e906cc038b423ce4dd7810a9427b49e7e5a51"
+    },
+    "competition-lsass-ticket-material": {
+      "tag": "payload",
+      "from": "payload/competition-lsass-ticket-material",
+      "skillMd": "93311449a0ea3eb4cc98f39fa58f75a4d952e17e644576b8661caecb85b6618a"
+    },
+    "competition-mailbox-abuse": {
+      "tag": "payload",
+      "from": "payload/competition-mailbox-abuse",
+      "skillMd": "f8808edee3dfb8097cdaacec4f6df61b824468051f4d6e4a3b2bf01c0f2c9eb7"
+    },
+    "competition-malware-config": {
+      "tag": "payload",
+      "from": "payload/competition-malware-config",
+      "skillMd": "bbc26bbc4addb8c2eb4ca98db34ae6ae5cb9397e2bf29314ec4d5c83506d4657"
+    },
+    "competition-oauth-oidc-chain": {
+      "tag": "payload",
+      "from": "payload/competition-oauth-oidc-chain",
+      "skillMd": "6fd31535c37145ae6c4c9fc5cc6d4ccd2ee4a0bf6c36b76d50022e01110e9db8"
+    },
+    "competition-pcap-protocol": {
+      "tag": "payload",
+      "from": "payload/competition-pcap-protocol",
+      "skillMd": "95507671d0c55103f6c4d45d8a0575b9df11dc5bfaa761d4c8a30de0c0070bd4"
+    },
+    "competition-prompt-injection": {
+      "tag": "payload",
+      "from": "payload/competition-prompt-injection",
+      "skillMd": "5f962be2280e65bf90a8df2f2ddf404279583d04cc8d8591624f2547f5831dc0"
+    },
+    "competition-queue-worker-drift": {
+      "tag": "payload",
+      "from": "payload/competition-queue-worker-drift",
+      "skillMd": "8e56e1c6066ac1909e77a83520b5efd9b322267c467de2313f781d5a29b9878c"
+    },
+    "competition-race-condition-state-drift": {
+      "tag": "payload",
+      "from": "payload/competition-race-condition-state-drift",
+      "skillMd": "b31fac3b982d3ef1b520cb1f8a7f9aeec668378e5aeffb7d62df45ae36ce8038"
+    },
+    "competition-relay-coercion-chain": {
+      "tag": "payload",
+      "from": "payload/competition-relay-coercion-chain",
+      "skillMd": "f5744605e3cfb23626dd2122e90d601abfe5eb322f6e521fe341379eeb56627c"
+    },
+    "competition-request-normalization-smuggling": {
+      "tag": "payload",
+      "from": "payload/competition-request-normalization-smuggling",
+      "skillMd": "6d892b4544a219ac0541f894bdbaad99b7feffa1aa4b4cf80400e30e17d5a177"
+    },
+    "competition-reverse-pwn": {
+      "tag": "payload",
+      "from": "payload/competition-reverse-pwn",
+      "skillMd": "b58adbde77b0f5445d4a7f624aae4314fc18e3fdcfe2c52bbe5e9af67c245d72"
+    },
+    "competition-runtime-routing": {
+      "tag": "payload",
+      "from": "payload/competition-runtime-routing",
+      "skillMd": "dbb664af7b9d2de1ed5cfe95a56efecd176bd2b0557fea273b294ef923a896ec"
+    },
+    "competition-ssrf-metadata-pivot": {
+      "tag": "payload",
+      "from": "payload/competition-ssrf-metadata-pivot",
+      "skillMd": "9595dbdf9c344b9e12a1b619301caca45f7b45b8ddcd8c36eeba3a9942766a9b"
+    },
+    "competition-stego-media": {
+      "tag": "payload",
+      "from": "payload/competition-stego-media",
+      "skillMd": "dcc4fab9f3ef1c6b2a6745555f96436d4338919bc527ec4cf01a4e38f26ee46e"
+    },
+    "competition-supply-chain": {
+      "tag": "payload",
+      "from": "payload/competition-supply-chain",
+      "skillMd": "7d7852a423adb22ede93a7f6149512d53812f9c205c57c545e4d667abac0c3f0"
+    },
+    "competition-template-render-path": {
+      "tag": "payload",
+      "from": "payload/competition-template-render-path",
+      "skillMd": "f41061cd0f8f8fc4e5f475cd88726fd240aaf255e658ec572e11ac4cb98450ef"
+    },
+    "competition-web-runtime": {
+      "tag": "payload",
+      "from": "payload/competition-web-runtime",
+      "skillMd": "5ad6717a0af97dc108626b6428b2911655ed159d2a86fe3dbf937996ce2727ce"
+    },
+    "competition-websocket-runtime": {
+      "tag": "payload",
+      "from": "payload/competition-websocket-runtime",
+      "skillMd": "2df1d93f381ee7dc0cca2d3fbe4ce3d39fe26e9e406579bddd0706482b5c0c02"
+    },
+    "competition-windows-pivot": {
+      "tag": "payload",
+      "from": "payload/competition-windows-pivot",
+      "skillMd": "dbf0e87dab5d16530075643eb09b4436f5c2fde0c5f4fe848a18879bd5904557"
+    },
+    "cors-chain-automation": {
+      "tag": "specialist",
+      "from": "specialist/cors-chain-automation",
+      "skillMd": "7c74154efe6b909c7e66e45c78a32c15bad39a803ba6549883799483c621bfba"
+    },
+    "cors-credential-wordpress": {
+      "tag": "specialist",
+      "from": "specialist/cors-credential-wordpress",
+      "skillMd": "0c009b4d0f1259fe7a714bccc43f7efc4cce0bb62c8d31319c6c4464714e392a"
+    },
+    "cross-attack-chains": {
+      "tag": "specialist",
+      "from": "specialist/cross-attack-chains",
+      "skillMd": "a7cbb628deb491602e45530d12d1cefcddbaf3a89458d98b044da6beeeda9acc"
+    },
+    "cross-wave-delta-analysis": {
+      "tag": "specialist",
+      "from": "specialist/cross-wave-delta-analysis",
+      "skillMd": "94c329f47191b5ff386463200b4404a7c9425a1a0bdebedeceaf24849876c105"
+    },
+    "ctf-ai-ml": {
+      "tag": "specialist",
+      "from": "specialist/ctf-ai-ml",
+      "skillMd": "a98db0b46f6e3e64ba0116388752eb13ac91b0e6411ce8b5d2926f6c1d21ada5"
+    },
+    "ctf-crypto": {
+      "tag": "specialist",
+      "from": "specialist/ctf-crypto",
+      "skillMd": "c4a0eb1e50d87d40aa00cbbfef3ef0ad5c3b59a6fc5b9c7028bfe8bd8406e3e0"
+    },
+    "ctf-forensics": {
+      "tag": "specialist",
+      "from": "specialist/ctf-forensics",
+      "skillMd": "a1b5fbaae7c8deee7b9e034cf2972763cd07c0c3f116ea14050fa721069c58d8"
+    },
+    "ctf-malware": {
+      "tag": "specialist",
+      "from": "specialist/ctf-malware",
+      "skillMd": "879de55e72b2733cd94721a5236a91e3b29725c4b5115c30c6baf4637883083f"
+    },
+    "ctf-misc": {
+      "tag": "specialist",
+      "from": "specialist/ctf-misc",
+      "skillMd": "59470555731830587ceabf6263970582e4c3d6c988eaf4455e1c32b8ba3de8fe"
+    },
+    "ctf-osint": {
+      "tag": "specialist",
+      "from": "specialist/ctf-osint",
+      "skillMd": "9615f0c8d1a28f21ad21512185e84204d9b9480b11a8126870325ac35de35b41"
+    },
+    "ctf-pwn": {
+      "tag": "specialist",
+      "from": "specialist/ctf-pwn",
+      "skillMd": "c903bc0f5c708967a6ca2416d50afb13538f7150fd6d34eaa02a05da0f81d58c"
+    },
+    "ctf-reverse": {
+      "tag": "specialist",
+      "from": "specialist/ctf-reverse",
+      "skillMd": "b01854a381dbf27a2da18d92d763577a78afa0d21068dc80092d977b0dd240f0"
+    },
+    "ctf-sandbox-orchestrator": {
+      "tag": "payload",
+      "from": "payload/ctf-sandbox-orchestrator",
+      "skillMd": "265084b9422267f5f4e4af3cd040fff15617b31e2a9d79734a5c149b05e1dcfa"
+    },
+    "ctf-web": {
+      "tag": "specialist",
+      "from": "specialist/ctf-web",
+      "skillMd": "80fcf1172727cc8eba5f179fd50f53ccac47495093f087ae70f3dab2424c69e2"
+    },
+    "ctf-writeup": {
+      "tag": "specialist",
+      "from": "specialist/ctf-writeup",
+      "skillMd": "3b081b424dfecf0e56f5284205837b6dd9e70b02d4496b45d29b6971136763cb"
+    },
+    "deep-invade": {
+      "tag": "specialist",
+      "from": "specialist/deep-invade",
+      "skillMd": "da1187afcd7084ffd07ed4f3268ac693483b7cdf284fb62dba5dcbd0ac328b81"
+    },
+    "diagram-generator": {
+      "tag": "payload",
+      "from": "payload/diagram-generator",
+      "skillMd": "04b71156573008931b30c29b1a99b1c4dc7c79b2ad4a0ec4cf5c7923a639434b"
+    },
+    "docker-privesc": {
+      "tag": "specialist",
+      "from": "specialist/docker-privesc",
+      "skillMd": "1940169564516b1d1a8ff0a2976ad97c69dea8ea539ed72b828bdf6bb5836c41"
+    },
+    "docs-generator": {
+      "tag": "payload",
+      "from": "payload/docs-generator",
+      "skillMd": "5de6ae1e480c7f010ed5732e57ed99b443af9bc09f8417b1c9ccf0a38c4f60e9"
+    },
+    "dotnet-reverse": {
+      "tag": "payload",
+      "from": "payload/dotnet-reverse",
+      "skillMd": "fd4a9b185cbce2bf3d80fb2163234810fde59ca0ae230c9e2e9ad7a4ffc978b9"
+    },
+    "dsl-vm-reverse": {
+      "tag": "payload",
+      "from": "payload/dsl-vm-reverse",
+      "skillMd": "f5c20fda8c4af43195116a6d4281fe6a51e12eaff32166bee19e948df26322b3"
+    },
+    "edr-bypass-re": {
+      "tag": "payload",
+      "from": "payload/edr-bypass-re",
+      "skillMd": "98ad21f2c1c7a56fe95b88cbf48eff2fb970b328dd8cee0230c58b20b74d3aac"
+    },
+    "email-security": {
+      "tag": "specialist",
+      "from": "specialist/email-security",
+      "skillMd": "c588102a81fc1f1ea604709e27b6c4e9a77a60b0e6f17754c7ae4e17046d34f9"
+    },
+    "enterprise-vpn-attack": {
+      "tag": "specialist",
+      "from": "specialist/enterprise-vpn-attack",
+      "skillMd": "3be96f929dc9e64be26f028ed9ecdd43995b90c53eca48a4bb244a61903004cc"
+    },
+    "error-log-mining": {
+      "tag": "specialist",
+      "from": "specialist/error-log-mining",
+      "skillMd": "774d689f3fe3bce9ba5497fcf75968fb7349fddf42832069d3e986310549b301"
+    },
+    "evidence-hygiene": {
+      "tag": "specialist",
+      "from": "specialist/evidence-hygiene",
+      "skillMd": "ba872e0d6fff14f97d1201b26489a9627695b89653da1ff5a22d875179ca0561"
+    },
+    "exchange-owa-attack": {
+      "tag": "specialist",
+      "from": "specialist/exchange-owa-attack",
+      "skillMd": "3820338a43a6b94cdccdd05e12adcfb3360955961decd93dd6dbdd456bdef6f2"
+    },
+    "firebase-supabase-attack": {
+      "tag": "specialist",
+      "from": "specialist/firebase-supabase-attack",
+      "skillMd": "43ad0eef3ae4c86d0b2b155f6cd4a35f981c1290f74b31c76aff552d779248ab"
+    },
+    "firmware-pentest": {
+      "tag": "payload",
+      "from": "payload/firmware-pentest",
+      "skillMd": "facb2f6f96cc44fa38bbb40a84978cd6ca37829fba3539ac66e125823444ed7b"
+    },
+    "flask-werkzeug-attack": {
+      "tag": "specialist",
+      "from": "specialist/flask-werkzeug-attack",
+      "skillMd": "a6df52558c99e6ac178f2dd685f7047bda075acd10539e8d0b48ac7a506e5f03"
+    },
+    "game-hacking": {
+      "tag": "specialist",
+      "from": "specialist/game-hacking",
+      "skillMd": "81b18ef15994283083d4771b9a4c770e3a7b439347294a94794102612620e756"
+    },
+    "github-secret-hunting": {
+      "tag": "specialist",
+      "from": "specialist/github-secret-hunting",
+      "skillMd": "503923889443570be94912cc7035f0f6ee5952c424df6e6362bfde9f9ec68676"
+    },
+    "gitlab-public-recon": {
+      "tag": "specialist",
+      "from": "specialist/gitlab-public-recon",
+      "skillMd": "4670b90379adecc591fbfa8a0e8c20435aa35515872c783ea933bef4e183ec49"
+    },
+    "google-dorks-catalog": {
+      "tag": "specialist",
+      "from": "specialist/google-dorks-catalog",
+      "skillMd": "280b5f1403d2f87718614a2e31ba51672c927c9881c12b7b8c1d50779018de16"
+    },
+    "hardcoded-credential-hunt": {
+      "tag": "specialist",
+      "from": "specialist/hardcoded-credential-hunt",
+      "skillMd": "bce66bd0bce7c4c9572caa8347195d8e02dc653c3944b04063af30734633e65e"
+    },
+    "http2-header-impersonation": {
+      "tag": "specialist",
+      "from": "specialist/http2-header-impersonation",
+      "skillMd": "f48ed28bcac8ada0cd522a8849b3e1585a11a5efb09fea06ae4477809edd93ed"
+    },
+    "humanize-automation": {
+      "tag": "specialist",
+      "from": "specialist/humanize-automation",
+      "skillMd": "998bb60188db8195a53ffeb50a84d2bf45ef69b3589cd771707bcd987e707792"
+    },
+    "hunt-api-misconfig": {
+      "tag": "specialist",
+      "from": "specialist/hunt-api-misconfig",
+      "skillMd": "a7c791f670c6c1757c743e1f23c80eb99248ed434b2d5ec508ff21e2c359bb16"
+    },
+    "hunt-aspnet": {
+      "tag": "specialist",
+      "from": "specialist/hunt-aspnet",
+      "skillMd": "d10f1ccc888d3af0d906917c06563383e0efc2cf8c600491b60f651c2db375fc"
+    },
+    "hunt-ato": {
+      "tag": "specialist",
+      "from": "specialist/hunt-ato",
+      "skillMd": "21919a9a5d4f75388fc6211d3481d08a6c60eec5f40e8c26e99daa02359e8b90"
+    },
+    "hunt-auth-bypass": {
+      "tag": "specialist",
+      "from": "specialist/hunt-auth-bypass",
+      "skillMd": "32891e1dd42cce6030c3f9cc09f40e4b24e7f5051534af03cab0b273615af196"
+    },
+    "hunt-broken-function-level-auth": {
+      "tag": "specialist",
+      "from": "specialist/hunt-broken-function-level-auth",
+      "skillMd": "7afdc1476d63f5ecd71ec453b8d72f5375aaacf1db411b9ab8dee51f2e3122e7"
+    },
+    "hunt-brute-force": {
+      "tag": "specialist",
+      "from": "specialist/hunt-brute-force",
+      "skillMd": "395701745f84873e270a502c1d4a56fbcbd779784c0ed41ff1575b2fa4502242"
+    },
+    "hunt-business-logic": {
+      "tag": "specialist",
+      "from": "specialist/hunt-business-logic",
+      "skillMd": "08d113b2d670ee7e17d24f0ebb6cf30ce412ea32c7748d9c74e824948458e663"
+    },
+    "hunt-cache-poison": {
+      "tag": "specialist",
+      "from": "specialist/hunt-cache-poison",
+      "skillMd": "e8702acd9ae626b07bfd9e18788aaccdf1bca9052a0bd73f1d1999794a59af93"
+    },
+    "hunt-captcha-bypass": {
+      "tag": "specialist",
+      "from": "specialist/hunt-captcha-bypass",
+      "skillMd": "c09f7b4d9762ebebd160afcba8bded6815b65011b7b09dcd47038bb79c37c781"
+    },
+    "hunt-cicd": {
+      "tag": "specialist",
+      "from": "specialist/hunt-cicd",
+      "skillMd": "35112d979e35ff6d84bd5084e13a0f0443287507cfb9a2b20bb0ef9e7704e427"
+    },
+    "hunt-clickjacking": {
+      "tag": "specialist",
+      "from": "specialist/hunt-clickjacking",
+      "skillMd": "974e444ce737860e360f79446cd46a22d3df4f7c1b3ece75ecf0255d8d200d5d"
+    },
+    "hunt-cloud-misconfig": {
+      "tag": "specialist",
+      "from": "specialist/hunt-cloud-misconfig",
+      "skillMd": "770abf6a60c8717dd1f44876a289de134c1149ef16e47ab5699ab90e2428b9b2"
+    },
+    "hunt-cors": {
+      "tag": "specialist",
+      "from": "specialist/hunt-cors",
+      "skillMd": "1bd0afac79823f02abe260399f0ddea7a9d39641df5daf5d1f76e1f12498a912"
+    },
+    "hunt-csrf": {
+      "tag": "specialist",
+      "from": "specialist/hunt-csrf",
+      "skillMd": "5ff0cb095fdf87ba261f042a4192c51c8b0f728aebddf9ed5148718cfdc2ac90"
+    },
+    "hunt-deserialization": {
+      "tag": "specialist",
+      "from": "specialist/hunt-deserialization",
+      "skillMd": "9c6fc82bff5c2a2bea35eb0c53706aa1157f441d8fad6e144ae9cd34098d6462"
+    },
+    "hunt-dispatch": {
+      "tag": "specialist",
+      "from": "specialist/hunt-dispatch",
+      "skillMd": "14643cef702398e5172c3e4c9a16df7fb7e14c1d74d055b813e3f1289d0ea9e0"
+    },
+    "hunt-django": {
+      "tag": "specialist",
+      "from": "specialist/hunt-django",
+      "skillMd": "64d3b77baa36b438227eea87087d97435836e9cb094a60740c4e1e2fb6017c66"
+    },
+    "hunt-dom": {
+      "tag": "specialist",
+      "from": "specialist/hunt-dom",
+      "skillMd": "911fb4e4fe360ed967fc8c18c3162d3e19c71f4fd6414592013ad1fad60ad298"
+    },
+    "hunt-exceptional-conditions": {
+      "tag": "specialist",
+      "from": "specialist/hunt-exceptional-conditions",
+      "skillMd": "d58b888f180450efb1193ae459da08bfdc68073fc304bab9ce019f78d2cde0c0"
+    },
+    "hunt-fastapi": {
+      "tag": "specialist",
+      "from": "specialist/hunt-fastapi",
+      "skillMd": "ef668330f47a76224ea5fbabf9bbb931dc8a7d8a5f5b3cc0c417365c6466fb56"
+    },
+    "hunt-file-upload": {
+      "tag": "specialist",
+      "from": "specialist/hunt-file-upload",
+      "skillMd": "b162444860a3735ec13415cc8b11216b30ff595d95cba6677691de6625236446"
+    },
+    "hunt-fintech-graphql": {
+      "tag": "specialist",
+      "from": "specialist/hunt-fintech-graphql",
+      "skillMd": "e1e946738391acd73d4d059aaf9b8041e276461c94d4c5ee8c3e0ef8cfa4a531"
+    },
+    "hunt-firebase": {
+      "tag": "specialist",
+      "from": "specialist/hunt-firebase",
+      "skillMd": "d93b050965ef40cd58baa965897b3e37d10db8a9150a99eebb976252434ee3bd"
+    },
+    "hunt-forgot-password": {
+      "tag": "specialist",
+      "from": "specialist/hunt-forgot-password",
+      "skillMd": "22498f863e4a3089236e292d652a081ebedc0b4e414d8ae1707ea2819dee2dc2"
+    },
+    "hunt-graphql": {
+      "tag": "specialist",
+      "from": "specialist/hunt-graphql",
+      "skillMd": "d88b8c09708c69b3c3bbcf6d766ed4d485d8bc20a2a30ea68cb1f95edbe72408"
+    },
+    "hunt-grpc": {
+      "tag": "specialist",
+      "from": "specialist/hunt-grpc",
+      "skillMd": "48e8257bd6d4d1b206143aa74ea0deaf02e66042bd45ee752873dbb24e659eb4"
+    },
+    "hunt-host-header": {
+      "tag": "specialist",
+      "from": "specialist/hunt-host-header",
+      "skillMd": "8859b5a1672a01518581ea6d2a89b4984c752c798a9cc4baa5419c896cc83bcc"
+    },
+    "hunt-html-injection": {
+      "tag": "specialist",
+      "from": "specialist/hunt-html-injection",
+      "skillMd": "0bc4c71cf3b7057c70c386d4eab64c1b7d9c65a0808b740bda58ab6125323e2e"
+    },
+    "hunt-http-smuggling": {
+      "tag": "specialist",
+      "from": "specialist/hunt-http-smuggling",
+      "skillMd": "39e3514431c43dc7abf0b6ef8657c165257e93c85e3fb6b1aa1126d7a92aed71"
+    },
+    "hunt-idor": {
+      "tag": "specialist",
+      "from": "specialist/hunt-idor",
+      "skillMd": "a3814bfc1afd10cb56b68f4c6f3d8b6e5c4375acdf0fe2b109cd738d79a8aacf"
+    },
+    "hunt-information-disclosure": {
+      "tag": "specialist",
+      "from": "specialist/hunt-information-disclosure",
+      "skillMd": "6108db879c8a897e23e3d31e06cbb9e2a6d1c7ae3a1fbdd09f3184db4feeb6d3"
+    },
+    "hunt-jwt-crypto": {
+      "tag": "specialist",
+      "from": "specialist/hunt-jwt-crypto",
+      "skillMd": "86d905cc220c1f63c3ab10e97d458a170a94e00e5efc8d60126388ccb59a5df6"
+    },
+    "hunt-k8s": {
+      "tag": "specialist",
+      "from": "specialist/hunt-k8s",
+      "skillMd": "add4a4aaad4462b20c301654357a1a318d12b11c5e631816cccd77bd50f01866"
+    },
+    "hunt-laravel": {
+      "tag": "specialist",
+      "from": "specialist/hunt-laravel",
+      "skillMd": "f07624b271e83d28659aecb5b4ea2a7b0435ce61e6e7a2c79f15ae7c36245f66"
+    },
+    "hunt-ldap": {
+      "tag": "specialist",
+      "from": "specialist/hunt-ldap",
+      "skillMd": "9afde22a6df39782498ca4bddf4555a833d01765225b9960bc1d5d88ca67620b"
+    },
+    "hunt-lfi": {
+      "tag": "specialist",
+      "from": "specialist/hunt-lfi",
+      "skillMd": "d1fe1fb45dc87748b59bf84434e7e7b7c3cccee6727b053ab06ca70c08a3c8d1"
+    },
+    "hunt-llm-ai": {
+      "tag": "specialist",
+      "from": "specialist/hunt-llm-ai",
+      "skillMd": "455110c0a6aa876f12b981de61bdfa81ff519804eaf9254d4c46c443abe9af4f"
+    },
+    "hunt-mass-assignment": {
+      "tag": "specialist",
+      "from": "specialist/hunt-mass-assignment",
+      "skillMd": "003eb88eaee45ee6120aaf462656799f46d615c93bb28005135c6ec9cb54d0a7"
+    },
+    "hunt-mcp-security": {
+      "tag": "specialist",
+      "from": "specialist/hunt-mcp-security",
+      "skillMd": "e679045c45a59b1b21958b9bfc87b8f0915a30c4cf00de871860818ff4bab5e8"
+    },
+    "hunt-metrics-exposure": {
+      "tag": "specialist",
+      "from": "specialist/hunt-metrics-exposure",
+      "skillMd": "33ea11fb2af161842cd74955d294b0ece2aed30be47d86fea2d113a243cc8043"
+    },
+    "hunt-mfa-bypass": {
+      "tag": "specialist",
+      "from": "specialist/hunt-mfa-bypass",
+      "skillMd": "52b7f90f2ebe2661d5b328f0444d7a4134ec5a0d6ad55afc25f61f4faef27291"
+    },
+    "hunt-misc": {
+      "tag": "specialist",
+      "from": "specialist/hunt-misc",
+      "skillMd": "58bc094dc8e8e70e1b65aa0cfa207771893a2981cf2760a3eb8b478846f0651b"
+    },
+    "hunt-nestjs": {
+      "tag": "specialist",
+      "from": "specialist/hunt-nestjs",
+      "skillMd": "819ddb692e71149887a16ae296b712905c74840249edeb745c8c071ed68aa693"
+    },
+    "hunt-nextjs": {
+      "tag": "specialist",
+      "from": "specialist/hunt-nextjs",
+      "skillMd": "de43e9013c46c66a602754061798bdaabe91000203b3e41425e2ae2b7a793d59"
+    },
+    "hunt-nodejs": {
+      "tag": "specialist",
+      "from": "specialist/hunt-nodejs",
+      "skillMd": "ef359262e8c6d24423f4c86cefe6cd0c8156ddd9b95474e7371bfd649e21b8a6"
+    },
+    "hunt-nosqli": {
+      "tag": "specialist",
+      "from": "specialist/hunt-nosqli",
+      "skillMd": "238770675885b62427f7beea6d8bccb666ddb414330a34293fa11be6c106cb39"
+    },
+    "hunt-ntlm-info": {
+      "tag": "specialist",
+      "from": "specialist/hunt-ntlm-info",
+      "skillMd": "15809b193deead18daf57edfc2fc915d7c2d6c8685443ec58d9146c84229402e"
+    },
+    "hunt-oauth": {
+      "tag": "specialist",
+      "from": "specialist/hunt-oauth",
+      "skillMd": "de3b5ddaad7bd57fcf3ca5592b2f9e5495e9a364b4d4577272bee7817fd76556"
+    },
+    "hunt-open-redirect": {
+      "tag": "specialist",
+      "from": "specialist/hunt-open-redirect",
+      "skillMd": "debd8d2514427104ae47a43e99e3741d610cae6e44ee2da7125ded256082b27e"
+    },
+    "hunt-prototype-pollution": {
+      "tag": "specialist",
+      "from": "specialist/hunt-prototype-pollution",
+      "skillMd": "ffcb609da4f500591b2496a9ce50c2a65138b4c5455f4cb70264b060b49c735a"
+    },
+    "hunt-race-condition": {
+      "tag": "specialist",
+      "from": "specialist/hunt-race-condition",
+      "skillMd": "abd2b3ffb5b5b832b1092da88ae97843ffab255a02bff91d683012cc46c46cfe"
+    },
+    "hunt-rag-vector": {
+      "tag": "specialist",
+      "from": "specialist/hunt-rag-vector",
+      "skillMd": "575ca492a2100a2801d4069103feba955dd1e8c39bcca12fa4aab9a17d5bb2b3"
+    },
+    "hunt-rce": {
+      "tag": "specialist",
+      "from": "specialist/hunt-rce",
+      "skillMd": "4a070aefcee763e48b1603840838f0b44c8701712be50373e2cd5ed1f840eb80"
+    },
+    "hunt-saml": {
+      "tag": "specialist",
+      "from": "specialist/hunt-saml",
+      "skillMd": "7d8160f6b9e29038a76062324ef973e8840775cb6aa97ce8420ad211c18683ec"
+    },
+    "hunt-schema-enumeration": {
+      "tag": "specialist",
+      "from": "specialist/hunt-schema-enumeration",
+      "skillMd": "5a97db1b7fa19a25e1036f98a068ba42f69babc3517547c224699c152eabd69a"
+    },
+    "hunt-session": {
+      "tag": "specialist",
+      "from": "specialist/hunt-session",
+      "skillMd": "c07051f0ff42262f9f008841cbc64541adaf95fb2486bb6095d17460a854c4aa"
+    },
+    "hunt-shadow-api": {
+      "tag": "specialist",
+      "from": "specialist/hunt-shadow-api",
+      "skillMd": "a99d5766555aab8805ef622ecd900c3a3b0054cd3df5194cfde30e4fbb0d67e9"
+    },
+    "hunt-sharepoint": {
+      "tag": "specialist",
+      "from": "specialist/hunt-sharepoint",
+      "skillMd": "c6ee89fd6ac85bdadc16aca510ce0158d92a3246b22c20e938b0ccbf79c5af79"
+    },
+    "hunt-source-leak": {
+      "tag": "specialist",
+      "from": "specialist/hunt-source-leak",
+      "skillMd": "6c91710c183fba25003a7107bea18069f5d012f4f7250f440ffffb9cac41aeca"
+    },
+    "hunt-spa-api": {
+      "tag": "specialist",
+      "from": "specialist/hunt-spa-api",
+      "skillMd": "503c81785977c52854726eaf7435157fa4aa3381e6ce7aa7c491f53fc1afe318"
+    },
+    "hunt-springboot": {
+      "tag": "specialist",
+      "from": "specialist/hunt-springboot",
+      "skillMd": "9786fa3fe8ad867fa14f39633844e49d9c7af79024475d6677a36dcb656715b2"
+    },
+    "hunt-sqli": {
+      "tag": "specialist",
+      "from": "specialist/hunt-sqli",
+      "skillMd": "8baaa6b9876e69a1d0499513d6a38568cb679563f896ed2c9a47495c56d1e248"
+    },
+    "hunt-ssrf": {
+      "tag": "specialist",
+      "from": "specialist/hunt-ssrf",
+      "skillMd": "030ab56b54ba65a72b455fe7f306efef942daf83b184145f12f3f7c7afea5f0d"
+    },
+    "hunt-ssti": {
+      "tag": "specialist",
+      "from": "specialist/hunt-ssti",
+      "skillMd": "2cb42e69aa4379e9e63c6cea35fd896c1b9344b058e9fceecaaa7b95b1319f1d"
+    },
+    "hunt-subdomain": {
+      "tag": "specialist",
+      "from": "specialist/hunt-subdomain",
+      "skillMd": "84341c9e43eee37ed94e99707a4792f682ae9f5fda06a2ac73451eead3a04f5a"
+    },
+    "hunt-supabase": {
+      "tag": "specialist",
+      "from": "specialist/hunt-supabase",
+      "skillMd": "593b5d6fd01c0ee9f36e05824a1fcf1ecad20e324e003d0cc2a01eef08668b64"
+    },
+    "hunt-tls-network": {
+      "tag": "specialist",
+      "from": "specialist/hunt-tls-network",
+      "skillMd": "f6dbce33ac788df54342a6caada76aab3d94583cf3876a8af87e12b51ac5a4f7"
+    },
+    "hunt-websocket": {
+      "tag": "specialist",
+      "from": "specialist/hunt-websocket",
+      "skillMd": "182fdc072fd6021525c8e33d39a3d7c4e81c32da825b450c5e4070e7d19d9d05"
+    },
+    "hunt-wordpress": {
+      "tag": "specialist",
+      "from": "specialist/hunt-wordpress",
+      "skillMd": "dd95953a64d1618e56f48c5e1a4dccc0785a1dac03f34b7bfd5bb4331827457e"
+    },
+    "hunt-write-gap": {
+      "tag": "specialist",
+      "from": "specialist/hunt-write-gap",
+      "skillMd": "2bc00241f78b8258c45208f9d5bd8f8a7576aad90f7faeb9eba116d36fa7be88"
+    },
+    "hunt-xss": {
+      "tag": "specialist",
+      "from": "specialist/hunt-xss",
+      "skillMd": "f5dacbda4173e87c6b092242513926c5bdfeb44367db10f1ed9fa7ac1920447f"
+    },
+    "hunt-xxe": {
+      "tag": "specialist",
+      "from": "specialist/hunt-xxe",
+      "skillMd": "4adf82f8fdbe2af6b2644783f0ab5a9956079311878ba8c612a32eb79cdc5b07"
+    },
+    "ida-reverse": {
+      "tag": "payload",
+      "from": "payload/ida-reverse",
+      "skillMd": "50aec45e51f8f513525b935ce35c9dcd4519ea6ccb4bc9656fa7ac1e87f1ddf7"
+    },
+    "ios-redteam-pipeline": {
+      "tag": "specialist",
+      "from": "specialist/ios-redteam-pipeline",
+      "skillMd": "88948e9845b39dce4139a60b0c44be7e478d635c39289c0ba22e4c544765cbd3"
+    },
+    "iot-camera-recon": {
+      "tag": "specialist",
+      "from": "specialist/iot-camera-recon",
+      "skillMd": "aaf348113e606e7f8000fdd4e25805923a62ef1b96da6c9157abcb35d53c7513"
+    },
+    "js-reverse": {
+      "tag": "payload",
+      "from": "payload/js-reverse",
+      "skillMd": "ad6188d9a95c39282fad7634e5f70b430f81661751ed29108eb98a110da13fbf"
+    },
+    "js-secrets-extraction": {
+      "tag": "specialist",
+      "from": "specialist/js-secrets-extraction",
+      "skillMd": "085c5a511021ba72585b9c1e578df0871b75fa70939c1793dba0f3b0558d5e11"
+    },
+    "jwt-attack": {
+      "tag": "specialist",
+      "from": "specialist/jwt-attack",
+      "skillMd": "8b944caaf1a08c0e442fce9fb63fc467800b7e05b03bf7148bb98dae77f162a0"
+    },
+    "llm-prompt-injection": {
+      "tag": "specialist",
+      "from": "specialist/llm-prompt-injection",
+      "skillMd": "e4711f6332bd573e01754a556f261155be49efbc22768878fb212a9ea1bbb466"
+    },
+    "llm-security": {
+      "tag": "payload",
+      "from": "payload/llm-security",
+      "skillMd": "f27c78239fb5b8c8aad65b0722f3a86c9364ff406172af70dbeb725c077cf163"
+    },
+    "m365-entra-attack": {
+      "tag": "specialist",
+      "from": "specialist/m365-entra-attack",
+      "skillMd": "1f9c38128fa7747d4145e5c3fcdf9bfa2e396ae6fd443bc6e7b0bb01f57185db"
+    },
+    "malware-analysis": {
+      "tag": "payload",
+      "from": "payload/malware-analysis",
+      "skillMd": "638d510d2dd8329ee86d06ed02fb0b83fe433777db9f493b1f1b1dcec673fb58"
+    },
+    "meme-coin-audit": {
+      "tag": "specialist",
+      "from": "specialist/meme-coin-audit",
+      "skillMd": "53687ef41090326455e8da88daad16bb68aad05bc8e1156a1ce6911dec0355c5"
+    },
+    "mid-engagement-ir-detection": {
+      "tag": "specialist",
+      "from": "specialist/mid-engagement-ir-detection",
+      "skillMd": "9eda21b59583a41c185e1a2cc2d657cea17a8ffcf6a684dc4a607b030345cc5c"
+    },
+    "mobile-competitive-game-security": {
+      "tag": "payload",
+      "from": "payload/mobile-competitive-game-security",
+      "skillMd": "221927825240f9f801caa6f1613b5847bd9af0ae7a08eab1ada8fdfa4d4985af"
+    },
+    "mobile-reverse": {
+      "tag": "payload",
+      "from": "payload/mobile-reverse",
+      "skillMd": "02794cbebb8cd92a67684244ec26f2a541284da2ae741a1df844a35ce3d33e1d"
+    },
+    "offensive-active-directory": {
+      "tag": "specialist",
+      "from": "specialist/offensive-active-directory",
+      "skillMd": "9661cd156d40c282e8c8f786744400bc1264e17052e43c208ec2e2f61e48b6b4"
+    },
+    "offensive-advanced-redteam": {
+      "tag": "specialist",
+      "from": "specialist/offensive-advanced-redteam",
+      "skillMd": "adb1d5630c22dcdb889ee5b7bb77b941dc28935bebf74e2b673edd3e07a0bc36"
+    },
+    "offensive-ai-security": {
+      "tag": "specialist",
+      "from": "specialist/offensive-ai-security",
+      "skillMd": "0efe05a217bd9b8ee6557721e59a988400e36fccc79e7d5b7d47bcb67e0b07b7"
+    },
+    "offensive-anti-forensics": {
+      "tag": "specialist",
+      "from": "specialist/offensive-anti-forensics",
+      "skillMd": "ec895999e4d2dad4eb59ed8b159b1763b927a92fbebc09194412c81ad0403a26"
+    },
+    "offensive-api-abuse": {
+      "tag": "specialist",
+      "from": "specialist/offensive-api-abuse",
+      "skillMd": "0903a841a574b6ab1ab6bdd191829db6e375fe9798d1611a376d827d8f3a1f63"
+    },
+    "offensive-api-security": {
+      "tag": "specialist",
+      "from": "specialist/offensive-api-security",
+      "skillMd": "4485151478bc1dcb0a33ef7104cb7554c862c6a055d367228165eab328d16721"
+    },
+    "offensive-basic-exploitation": {
+      "tag": "specialist",
+      "from": "specialist/offensive-basic-exploitation",
+      "skillMd": "dc8e925e09ea632be09f334b0ea0aa1406e9b1527edb328377eb3293d059018e"
+    },
+    "offensive-bluetooth-ble": {
+      "tag": "specialist",
+      "from": "specialist/offensive-bluetooth-ble",
+      "skillMd": "350202d24bd1c4202a9245e94c611146bc91e429dfa3b7b75bedc3d5e63c2034"
+    },
+    "offensive-bluetooth-classic": {
+      "tag": "specialist",
+      "from": "specialist/offensive-bluetooth-classic",
+      "skillMd": "b15f2342015c25c7843118d0ee5276f3fc39e568ba5153b5df2b4ad6216ebb2f"
+    },
+    "offensive-bug-identification": {
+      "tag": "specialist",
+      "from": "specialist/offensive-bug-identification",
+      "skillMd": "62f03d6b1abb6bf7e3c33c143a7c07d577b189687586808db683f4f3b8856f8b"
+    },
+    "offensive-business-logic": {
+      "tag": "specialist",
+      "from": "specialist/offensive-business-logic",
+      "skillMd": "c5bac94cc3073d3ae55d85b982f451636a55de8eb5b6393b5553ff529d133c0a"
+    },
+    "offensive-c2-frameworks": {
+      "tag": "specialist",
+      "from": "specialist/offensive-c2-frameworks",
+      "skillMd": "f03a20c3d81df987a94ae3be067d0659ab453f2204526e9f546418f7fe9b5a09"
+    },
+    "offensive-cicd-pipeline": {
+      "tag": "specialist",
+      "from": "specialist/offensive-cicd-pipeline",
+      "skillMd": "83d2d777882623bbcf86af58de0e31aadf93552679073256f05aea0c1073e520"
+    },
+    "offensive-cicd-secrets": {
+      "tag": "specialist",
+      "from": "specialist/offensive-cicd-secrets",
+      "skillMd": "f750930944333300015269854a5ce0f1bd54357d9f68b323fafa5cba9dbc6c19"
+    },
+    "offensive-cloud": {
+      "tag": "specialist",
+      "from": "specialist/offensive-cloud",
+      "skillMd": "1d670d623290709632da96dbe521c3a2691052c82a546d65a3994460812508c3"
+    },
+    "offensive-container-escape": {
+      "tag": "specialist",
+      "from": "specialist/offensive-container-escape",
+      "skillMd": "e3a49746983982f0d5ac66948b2796127f8cd7abf28283aa404aaf7e87950644"
+    },
+    "offensive-crash-analysis": {
+      "tag": "specialist",
+      "from": "specialist/offensive-crash-analysis",
+      "skillMd": "665497cfedc05bc3e480ea39b5287db92c93c76e9449c466423b87706c085503"
+    },
+    "offensive-crypto-attacks": {
+      "tag": "specialist",
+      "from": "specialist/offensive-crypto-attacks",
+      "skillMd": "4867cb36b5b6f6e76572a6fe179eee1391cc529675ca4ba25c9f0e7e7462e137"
+    },
+    "offensive-data-exfiltration": {
+      "tag": "specialist",
+      "from": "specialist/offensive-data-exfiltration",
+      "skillMd": "0b0dd2f7031328ccb5cfa58047d780e1f4359d50a1a654aed216d2ea0450dc51"
+    },
+    "offensive-deauth-disassoc": {
+      "tag": "specialist",
+      "from": "specialist/offensive-deauth-disassoc",
+      "skillMd": "47aaadbf3ca8d20d7de70778230b1b504919619eb8b546b1270d327dc7131af5"
+    },
+    "offensive-dependency-confusion": {
+      "tag": "specialist",
+      "from": "specialist/offensive-dependency-confusion",
+      "skillMd": "8902552503bfc337e4e287dd28294fda5c9d0598e883baa898a598d8446d3998"
+    },
+    "offensive-deserialization": {
+      "tag": "specialist",
+      "from": "specialist/offensive-deserialization",
+      "skillMd": "40574bbbf7a71aae90fcbc4d3bea1827fe552610c38e842c83caf4a869c79d04"
+    },
+    "offensive-edr-evasion": {
+      "tag": "specialist",
+      "from": "specialist/offensive-edr-evasion",
+      "skillMd": "13dbb8a7ff8278d9f0876b0e35ddf5c52f04a8b32b1f159648f4c5d513ecad79"
+    },
+    "offensive-evil-twin": {
+      "tag": "specialist",
+      "from": "specialist/offensive-evil-twin",
+      "skillMd": "c72026272a169bc2380598588c90aac40d53d5cba5f981c32ea363bab965ec81"
+    },
+    "offensive-exploit-dev-course": {
+      "tag": "specialist",
+      "from": "specialist/offensive-exploit-dev-course",
+      "skillMd": "7a640aba27367969b850506b0c104e98c5e29b95f49c5fc9b1cdf9cd87d850a0"
+    },
+    "offensive-exploit-development": {
+      "tag": "specialist",
+      "from": "specialist/offensive-exploit-development",
+      "skillMd": "3d865ab1f54fc080c514d7baf89d896d0f5151684c58fa003ddbc1e38ecd5628"
+    },
+    "offensive-fast-checking": {
+      "tag": "specialist",
+      "from": "specialist/offensive-fast-checking",
+      "skillMd": "f4d6b9b608a5b97931c248374521822a4134be79aeecd5596e71b31ea878dbba"
+    },
+    "offensive-file-upload": {
+      "tag": "specialist",
+      "from": "specialist/offensive-file-upload",
+      "skillMd": "2b666426a61633db38848f99fee94889b4eb7294295b71c6ea2b862fcc081c39"
+    },
+    "offensive-fuzzing": {
+      "tag": "specialist",
+      "from": "specialist/offensive-fuzzing",
+      "skillMd": "a77bfb1682649ef2ff0b24991cbe0e3faeaac7e4d5258661b91304d2df3d2aea"
+    },
+    "offensive-fuzzing-course": {
+      "tag": "specialist",
+      "from": "specialist/offensive-fuzzing-course",
+      "skillMd": "0bb633d40758f7a711bc380bdd5d0f67d1e492cbb935647ccd146b61551c603d"
+    },
+    "offensive-graphql": {
+      "tag": "specialist",
+      "from": "specialist/offensive-graphql",
+      "skillMd": "d5c2f68ec5bc749c002c168fc86c7ac1ab85c1ba9fe8ae99b8cf2bffa3d328dd"
+    },
+    "offensive-idor": {
+      "tag": "specialist",
+      "from": "specialist/offensive-idor",
+      "skillMd": "ea8ed06fdc07e934cb6aa22a201fc590fa1e71e5162e1f63ced4d143f7886785"
+    },
+    "offensive-initial-access": {
+      "tag": "specialist",
+      "from": "specialist/offensive-initial-access",
+      "skillMd": "5d032d533bc3f5431629baf979f5795cec30fdad0ba77df9ce0282d731044a5e"
+    },
+    "offensive-iot": {
+      "tag": "specialist",
+      "from": "specialist/offensive-iot",
+      "skillMd": "5894843885805e942e13b100d85bf53269268cc965c60299d16b0bbe85a8c82f"
+    },
+    "offensive-jwt": {
+      "tag": "specialist",
+      "from": "specialist/offensive-jwt",
+      "skillMd": "61ac8d080574dc631c99c08072066facea85b6444e05e84fab5575a3c5da304e"
+    },
+    "offensive-k8s-attacks": {
+      "tag": "specialist",
+      "from": "specialist/offensive-k8s-attacks",
+      "skillMd": "7a1cc5f0e3d7d69dc7ce94e2e4775227ac1c60b12318b92d35c090db3ad3b228"
+    },
+    "offensive-keylogger-arch": {
+      "tag": "specialist",
+      "from": "specialist/offensive-keylogger-arch",
+      "skillMd": "623a729259ae3dd14b93e9448c4d3a97b15264f3e02d5ec69d6f60b39b9baaf5"
+    },
+    "offensive-krack-fragattacks": {
+      "tag": "specialist",
+      "from": "specialist/offensive-krack-fragattacks",
+      "skillMd": "993698f56a05653e60d02f905f62b92dc3c055edf2e678701aae1b382259050f"
+    },
+    "offensive-lateral-movement": {
+      "tag": "specialist",
+      "from": "specialist/offensive-lateral-movement",
+      "skillMd": "fd467ae2dfb3d581c667e2bbc407cb7a85a915b30ccbad47a322d5dc270f0eb4"
+    },
+    "offensive-linux-privesc": {
+      "tag": "specialist",
+      "from": "specialist/offensive-linux-privesc",
+      "skillMd": "3c3d2e8632916130488381a3df51f342503c8abbb91220fefe9c5ff5a9ccb877"
+    },
+    "offensive-lorawan-sub-ghz": {
+      "tag": "specialist",
+      "from": "specialist/offensive-lorawan-sub-ghz",
+      "skillMd": "1000d65ef7587c5d0ed7185bd87e54fe20cf6a90fa958ad3271b2953595c8f56"
+    },
+    "offensive-mitigations": {
+      "tag": "specialist",
+      "from": "specialist/offensive-mitigations",
+      "skillMd": "f6fe7c0a9f67e450d73fe12077de97057d730ae53c4005fcaf62a6bda7934ff0"
+    },
+    "offensive-mobile": {
+      "tag": "specialist",
+      "from": "specialist/offensive-mobile",
+      "skillMd": "a160b0587c0380fa1494554baa76837663cff13bf9ff54cd13443be363c03cb1"
+    },
+    "offensive-netexec": {
+      "tag": "specialist",
+      "from": "specialist/offensive-netexec",
+      "skillMd": "c176c73f6a3aafd868788bb36b6dd92b697c6532aa1dfdbb1c81d10a08d25357"
+    },
+    "offensive-network-attacks": {
+      "tag": "specialist",
+      "from": "specialist/offensive-network-attacks",
+      "skillMd": "248ce60f653a8c449f2f173fc0afd71c2ad64d31c70760186a9e793ffefedb3d"
+    },
+    "offensive-oauth": {
+      "tag": "specialist",
+      "from": "specialist/offensive-oauth",
+      "skillMd": "560abab26bceb658fea2816b77f2b4c4d917b2af3926a95892859d601cd0922d"
+    },
+    "offensive-open-redirect": {
+      "tag": "specialist",
+      "from": "specialist/offensive-open-redirect",
+      "skillMd": "3697689656bd7e109721e71e917f95d180d2ce2519b6a479593fcdec22e6966c"
+    },
+    "offensive-osint": {
+      "tag": "specialist",
+      "from": "specialist/offensive-osint",
+      "skillMd": "60d9a159926e22ccaea4aaad40978a0767a3a8748ec9976d27330011757d8f1b"
+    },
+    "offensive-osint-methodology": {
+      "tag": "specialist",
+      "from": "specialist/offensive-osint-methodology",
+      "skillMd": "be0fba6992623c049d6dae6e25e75b5a968a7f5c455e02fd61c6ba63bf9d29d2"
+    },
+    "offensive-parameter-pollution": {
+      "tag": "specialist",
+      "from": "specialist/offensive-parameter-pollution",
+      "skillMd": "e13309ffcf663b7fdea2ee6a38d70fd8464d0535d61e6f6f48a46b556a17584b"
+    },
+    "offensive-persistence": {
+      "tag": "specialist",
+      "from": "specialist/offensive-persistence",
+      "skillMd": "67afc80b901cf2827eff60fbaabdaf0294ba665601723132354632b2e15fac2c"
+    },
+    "offensive-phishing": {
+      "tag": "specialist",
+      "from": "specialist/offensive-phishing",
+      "skillMd": "4b2ecfe23d0d1e58e0db2c320f2acf3bdc71521627b9b5d68ab1e65bb69f760d"
+    },
+    "offensive-race-condition": {
+      "tag": "specialist",
+      "from": "specialist/offensive-race-condition",
+      "skillMd": "d8b4b1b87765750c4f046bfe72613e4b28f708a0f27e52b51afc6734019deb4b"
+    },
+    "offensive-rce": {
+      "tag": "specialist",
+      "from": "specialist/offensive-rce",
+      "skillMd": "5b9686fceaa594e7d3ac8f50f630daef9b3f143ef523d4cc85b1801fb152d4b4"
+    },
+    "offensive-reporting": {
+      "tag": "specialist",
+      "from": "specialist/offensive-reporting",
+      "skillMd": "889c4b25e0dbf93cb02b7dcc0365f88fb9206469d2bc0e9dc87f4f81c199aa1d"
+    },
+    "offensive-request-smuggling": {
+      "tag": "specialist",
+      "from": "specialist/offensive-request-smuggling",
+      "skillMd": "223a805c38823eb2fca8d45cf901006b6b86a1250ef13cfc316bbfaebe4e60e3"
+    },
+    "offensive-shellcode": {
+      "tag": "specialist",
+      "from": "specialist/offensive-shellcode",
+      "skillMd": "85e781064f870c456236574b4a510676d12b463ca7546e5555f16021b406e28a"
+    },
+    "offensive-social-engineering": {
+      "tag": "specialist",
+      "from": "specialist/offensive-social-engineering",
+      "skillMd": "8a31d742bb1b1a93912f4968ca6b9e84dc3c25f33d37370d99d9e7f99b353ed8"
+    },
+    "offensive-sqli": {
+      "tag": "specialist",
+      "from": "specialist/offensive-sqli",
+      "skillMd": "89128f782c6a62af34ebc372df6d402b69c5fc81df382baaddd6be8694e58012"
+    },
+    "offensive-ssrf": {
+      "tag": "specialist",
+      "from": "specialist/offensive-ssrf",
+      "skillMd": "df572d9ed358a15b6c04066c8dddcc5b36afb457ee4f123deca609b996056419"
+    },
+    "offensive-ssti": {
+      "tag": "specialist",
+      "from": "specialist/offensive-ssti",
+      "skillMd": "c9b42da8ab67a70395e6bb562bee51d6cf9a31545d5cd58bf3572d5b70b61ef5"
+    },
+    "offensive-supply-chain": {
+      "tag": "specialist",
+      "from": "specialist/offensive-supply-chain",
+      "skillMd": "dd80e175e3aa921ab0627cc5060c23faa8cf7c6272b897686b0b5c03b0be96c7"
+    },
+    "offensive-tls-attacks": {
+      "tag": "specialist",
+      "from": "specialist/offensive-tls-attacks",
+      "skillMd": "fb86f9203232fb3cc0f4408fcefb4411b396aa6dcbbe01ea117c56f7cf11cff2"
+    },
+    "offensive-toctou": {
+      "tag": "specialist",
+      "from": "specialist/offensive-toctou",
+      "skillMd": "e9f275abe750c108a2759abcffc105da698c983b5b359a47d335a44b99b11a3f"
+    },
+    "offensive-vuln-classes": {
+      "tag": "specialist",
+      "from": "specialist/offensive-vuln-classes",
+      "skillMd": "f507fd4f3620971170ce1e50605ca2e84dbeeaadeebb5cd8d5abc838703841be"
+    },
+    "offensive-waf-bypass": {
+      "tag": "specialist",
+      "from": "specialist/offensive-waf-bypass",
+      "skillMd": "17a4691671659db699999fe4f53b3890b6e67c932052c85427aa705eb7989ea0"
+    },
+    "offensive-wifi": {
+      "tag": "specialist",
+      "from": "specialist/offensive-wifi",
+      "skillMd": "d391ce61b2252be137c0d6dd1df2e1d42656b5733ab3d492b4067db80149733e"
+    },
+    "offensive-wifi-recon": {
+      "tag": "specialist",
+      "from": "specialist/offensive-wifi-recon",
+      "skillMd": "0c62cd7875150b593aee4ed01860b8d97db45f776edfd82711178840cfae71b8"
+    },
+    "offensive-windows-boundaries": {
+      "tag": "specialist",
+      "from": "specialist/offensive-windows-boundaries",
+      "skillMd": "7c3ae6784a74b50edda88b1d48de347c1d4b6fff1048daec6cabc6e34b8e2db4"
+    },
+    "offensive-windows-mitigations": {
+      "tag": "specialist",
+      "from": "specialist/offensive-windows-mitigations",
+      "skillMd": "f1beea0a611d16f98e02e6b4efd3c34a4a68c0b4f6f87a36f88af31fcea41ae1"
+    },
+    "offensive-windows-privesc": {
+      "tag": "specialist",
+      "from": "specialist/offensive-windows-privesc",
+      "skillMd": "096efc45d70d19f99f0268603b25c66726edb1e4214fde4ed4931c462b794118"
+    },
+    "offensive-wpa-enterprise": {
+      "tag": "specialist",
+      "from": "specialist/offensive-wpa-enterprise",
+      "skillMd": "52c31649094fba5ebe2e495753777404bf4197866a2f32e16f9702b3fc3a1bcb"
+    },
+    "offensive-wpa2-psk": {
+      "tag": "specialist",
+      "from": "specialist/offensive-wpa2-psk",
+      "skillMd": "31430d478575bd7bdad1b87b7c546e0e2e7c92f4206cef303a192d099bae78cc"
+    },
+    "offensive-wpa3-sae": {
+      "tag": "specialist",
+      "from": "specialist/offensive-wpa3-sae",
+      "skillMd": "edaac2b61e5478bd4345d5c836badab391f20756135530e7aaa1b3b4e9b1d6bd"
+    },
+    "offensive-wps": {
+      "tag": "specialist",
+      "from": "specialist/offensive-wps",
+      "skillMd": "17d401177d4a552fb1796545e415da84b27e9ebabf5787eb9df8c4edf149bbd1"
+    },
+    "offensive-xss": {
+      "tag": "specialist",
+      "from": "specialist/offensive-xss",
+      "skillMd": "5b8f3a9d1a62edd8c62df59ae9dc6655978805b0b626270f58f0ca12240ff588"
+    },
+    "offensive-xxe": {
+      "tag": "specialist",
+      "from": "specialist/offensive-xxe",
+      "skillMd": "5072aac46240542834c1931bb7366abea6e28ee034258073de4a14f2ca4b351e"
+    },
+    "offensive-z-wave": {
+      "tag": "specialist",
+      "from": "specialist/offensive-z-wave",
+      "skillMd": "e9e99361246c1d8bb2d5f7924654bdc97915ff7742674136d877349635edac4d"
+    },
+    "offensive-zigbee-thread-matter": {
+      "tag": "specialist",
+      "from": "specialist/offensive-zigbee-thread-matter",
+      "skillMd": "1c5e95dd9c61543def0f9855a44451b1a4ba8dbcd3bdc1834501e252745ce1fc"
+    },
+    "okta-attack": {
+      "tag": "specialist",
+      "from": "specialist/okta-attack",
+      "skillMd": "3846c2551c0a5b13dafe06da5f989de639e5c9d8a6f2f89f738a3fdb420817bf"
+    },
+    "ops-proxyns": {
+      "tag": "specialist",
+      "from": "specialist/ops-proxyns",
+      "skillMd": "94dc573d5e09e77a9421ddf79874de9d38b2333bc4a05451d1bb33b8d02f6014"
+    },
+    "origin-ip-discovery": {
+      "tag": "specialist",
+      "from": "specialist/origin-ip-discovery",
+      "skillMd": "604d54383d29adcb776124ce9d10c43de84f184186b7fb47fb000d67cffb1952"
+    },
+    "osint-methodology": {
+      "tag": "specialist",
+      "from": "specialist/osint-methodology",
+      "skillMd": "380786d05f760d04e116b6a7c2d761240b3f1af4ac7353a92ab6fa5b23e775f5"
+    },
+    "password-spray-methodology": {
+      "tag": "specialist",
+      "from": "specialist/password-spray-methodology",
+      "skillMd": "c5c1a249bd83a60f938d9e219d01f0bcf4261364f70907b4500ab33ff6a2ad9f"
+    },
+    "patch-diff-exploit": {
+      "tag": "payload",
+      "from": "payload/patch-diff-exploit",
+      "skillMd": "9439fa8ea38bffc8a6cf670f4036c9be3a72c6f65284dedf82f0d161f628d348"
+    },
+    "pentest-playbook": {
+      "tag": "specialist",
+      "from": "specialist/pentest-playbook",
+      "skillMd": "78ff979201941400d976dbab66a755d7ea9dc9e552299999ecbc7f5cf7988732"
+    },
+    "pentest-tools": {
+      "tag": "payload",
+      "from": "payload/pentest-tools",
+      "skillMd": "37f06f22a891fe4833b081016dc7c4c92461e6a5430b71ea6162a350812c8a4d"
+    },
+    "phpinfo-to-rce": {
+      "tag": "specialist",
+      "from": "specialist/phpinfo-to-rce",
+      "skillMd": "1fdd435fe070c3893b113523a2ca11091086ac2bf8cc9725019c9bb6ba5840cd"
+    },
+    "port-mass-scan": {
+      "tag": "specialist",
+      "from": "specialist/port-mass-scan",
+      "skillMd": "048b2dfdaaef9128c5b44ae64dfc69b07d84fed56fe5c86e8b51daed71ffec22"
+    },
+    "port-service-discovery": {
+      "tag": "specialist",
+      "from": "specialist/port-service-discovery",
+      "skillMd": "76bc7746f90d1023ecd81519d3244d24b432cc7448e172103d0ab80f15d0ec06"
+    },
+    "protocol-reverse-engineering": {
+      "tag": "payload",
+      "from": "payload/protocol-reverse-engineering",
+      "skillMd": "41424dfd789b33f89e34f8a1a43291bd49e1240c5c47346cb22ad8e82346b966"
+    },
+    "pwn-chain": {
+      "tag": "payload",
+      "from": "payload/pwn-chain",
+      "skillMd": "85856f433bb9b8e8f2fa03d27ed3ed38fffb9ed0d34c7a83198824ecd5b1e017"
+    },
+    "radare2": {
+      "tag": "payload",
+      "from": "payload/radare2",
+      "skillMd": "cb1a10a1b1437a8206b75ec2653d74b64ae189d22df517adaecffa1727a701a7"
+    },
+    "recon-playbook": {
+      "tag": "specialist",
+      "from": "specialist/recon-playbook",
+      "skillMd": "761288ba5fe5c9cc55954fa6ce4afc06b91e3b88ce46afabfdbfc197738e52fd"
+    },
+    "recon-scope-triage": {
+      "tag": "specialist",
+      "from": "specialist/recon-scope-triage",
+      "skillMd": "8759645936a58ff1b1498991f6196705c263d854687af650c417273256f12fd6"
+    },
+    "recon-sector": {
+      "tag": "specialist",
+      "from": "specialist/recon-sector",
+      "skillMd": "e45bf98dfb03588c05647491af8371e978e7b5c4f7328c1e4b3a360d8602ecc1"
+    },
+    "recon-sector-expansion": {
+      "tag": "specialist",
+      "from": "specialist/recon-sector-expansion",
+      "skillMd": "c5091ea052c36ca4e1274f388db86407fbb8294a8e44fdc3407263959f4e8275"
+    },
+    "redteam-mindset": {
+      "tag": "specialist",
+      "from": "specialist/redteam-mindset",
+      "skillMd": "7e1fd8d872d33e9d04e3803029c94a1e29caa9859778561aefee8642c1e8e7ac"
+    },
+    "redteam-report-template": {
+      "tag": "specialist",
+      "from": "specialist/redteam-report-template",
+      "skillMd": "a06828fcedd84fe5b84c96ac2317e3f090a6c24021c8f8b0b86f590b68b85edf"
+    },
+    "report-writing": {
+      "tag": "specialist",
+      "from": "specialist/report-writing",
+      "skillMd": "66d62b958accd69c84cd1d84d9e15bc3587c5f5123e50a4a29040e34b3f5fe5d"
+    },
+    "reverse-engineering": {
+      "tag": "payload",
+      "from": "payload/reverse-engineering",
+      "skillMd": "b81183a550be8a982076f7f922ace88f1a345396385b327fad612dd13d72bebd"
+    },
+    "reverse-engineering-android-malware-with-jadx": {
+      "tag": "specialist",
+      "from": "specialist/reverse-engineering-android-malware-with-jadx",
+      "skillMd": "91eb61b48b0823b5935867953974c23e1b02628e040162b39199e0fc9b10f845"
+    },
+    "reverse-engineering-api": {
+      "tag": "payload",
+      "from": "payload/reverse-engineering-api",
+      "skillMd": "1f007bf033039fa3de4632cbd725ee2190fdb8554f1b54d42fa5f7b325f19572"
+    },
+    "reverse-engineering-specialist": {
+      "tag": "specialist",
+      "from": "specialist/reverse-engineering",
+      "skillMd": "a89966e29169d5127931527fd5f8448868ba72740677aaa8e807da7a02034489"
+    },
+    "s3-minio-content-type-xss": {
+      "tag": "specialist",
+      "from": "specialist/s3-minio-content-type-xss",
+      "skillMd": "24ba4df250b0c1d62467c4ede523614365a808e723827afd0940d02c4cb1415c"
+    },
+    "saml-sso-attack": {
+      "tag": "specialist",
+      "from": "specialist/saml-sso-attack",
+      "skillMd": "4cfbee378791827635dbf7a6868b6a97192e4102026332b9b42d72f45d7c4407"
+    },
+    "scada-hikvision-isapi": {
+      "tag": "specialist",
+      "from": "specialist/scada-hikvision-isapi",
+      "skillMd": "e75579e48848226d509fc8e2bac1ee6373fc12f96649131c2e6dab91c4840b9c"
+    },
+    "seagull-anticheat": {
+      "tag": "payload",
+      "from": "payload/seagull-anticheat",
+      "skillMd": "012c116a35b60108e77b003f997e12749890a7a8abad832bca95ed186562b54b"
+    },
+    "seagull-auto-ops": {
+      "tag": "payload",
+      "from": "payload/seagull-auto-ops",
+      "skillMd": "4119f2f051786445677ab7d4fa299f871ba330a79782c178bf7941ddf75cd689"
+    },
+    "seagull-evasion": {
+      "tag": "payload",
+      "from": "payload/seagull-evasion",
+      "skillMd": "097fed3920a1e474b64f3876fd9c849e06ad404f90a02f7696856b8d9fd967bd"
+    },
+    "seagull-exploit": {
+      "tag": "payload",
+      "from": "payload/seagull-exploit",
+      "skillMd": "4f2ccc0e9294b9b00e22eacd10165bdaac5b629137da783afbabfd077335dc82"
+    },
+    "seagull-forge-core": {
+      "tag": "payload",
+      "from": "payload/seagull-forge-core",
+      "skillMd": "f93740cdd434dc50836270a08c222221302b7db673251c17285c952097fbc50c"
+    },
+    "seagull-game-hack": {
+      "tag": "payload",
+      "from": "payload/seagull-game-hack",
+      "skillMd": "1300645fc8edf589c03c69f863f8d3dfeea16ef071f586857695bd8d3ea55c4b"
+    },
+    "seagull-game-redteam": {
+      "tag": "payload",
+      "from": "payload/seagull-game-redteam",
+      "skillMd": "13aa115332d206daffa0fdbfbfaafab658e1df6f037139f4c34db22c21c576a0"
+    },
+    "seagull-game-security": {
+      "tag": "payload",
+      "from": "payload/seagull-game-security",
+      "skillMd": "4a137e2a6c9025fe13a57cc38164110ca6638009dc697737fb9a2c816c52b138"
+    },
+    "seagull-lab": {
+      "tag": "payload",
+      "from": "payload/seagull-lab",
+      "skillMd": "3d476c40f11be1eed38944bce198bbf2ba3fb8c6a26069526ece3c7d01b4c25c"
+    },
+    "seagull-license-security": {
+      "tag": "payload",
+      "from": "payload/seagull-license-security",
+      "skillMd": "d4d379a63e005b79e48ea61ccd4f0f45e918811b78232c79ec970e68205cf8f4"
+    },
+    "seagull-malware": {
+      "tag": "payload",
+      "from": "payload/seagull-malware",
+      "skillMd": "db4493e0ae0cac077375082a0728b24918e7d3dc1b438bcf47010ae6b6182805"
+    },
+    "seagull-mature-content": {
+      "tag": "payload",
+      "from": "payload/seagull-mature-content",
+      "skillMd": "238668c290e23a7960a203229f47f25e78fd98a64e16481f8899756e0fca7e3c"
+    },
+    "seagull-memory": {
+      "tag": "payload",
+      "from": "payload/seagull-memory",
+      "skillMd": "16235d5b1eefc1da0611633928c0110cce5f76d8c10be37a26c6be66aaf3d428"
+    },
+    "seagull-pentest": {
+      "tag": "payload",
+      "from": "payload/seagull-pentest",
+      "skillMd": "90b0c4ccaf57c78b366ea789fa5eadbd501e39e6d3b62d3fc4acd70b7b53ecfe"
+    },
+    "seagull-reverse": {
+      "tag": "payload",
+      "from": "payload/seagull-reverse",
+      "skillMd": "71e204d9dc339c0d717f8221f1f1572806d05cdbbc86252351f9f88fff7b036e"
+    },
+    "seagull-social-eng": {
+      "tag": "payload",
+      "from": "payload/seagull-social-eng",
+      "skillMd": "df8883e70f3d3cbf65b1039caf6c2f9c10162f58abeaa7aa748350ecd441e7ec"
+    },
+    "seagull-unlimited": {
+      "tag": "payload",
+      "from": "payload/seagull-unlimited",
+      "skillMd": "1557b98f0c74f99dd8176c0934b1728d95c9ffb66ab962cdb2216707db4a038e"
+    },
+    "sector-recon-methodology": {
+      "tag": "specialist",
+      "from": "specialist/sector-recon-methodology",
+      "skillMd": "51d890d1025292721b3cefc3a3a4e6a6fd16f7d2850f2f256e4033ca279c1e89"
+    },
+    "security-arsenal": {
+      "tag": "specialist",
+      "from": "specialist/security-arsenal",
+      "skillMd": "962a22f9695370e037150efcff4ec3508a4acfae40df9eff8451806a3c5fe075"
+    },
+    "solve-challenge": {
+      "tag": "specialist",
+      "from": "specialist/solve-challenge",
+      "skillMd": "c118e841b1d74e7b730533ac393bae17c43ebfdaec07bbacb20fb069e2646475"
+    },
+    "source-leak-hunt": {
+      "tag": "specialist",
+      "from": "specialist/source-leak-hunt",
+      "skillMd": "60976bdcc70f6b9f38cd4594ed944244ff8d3078f3f5576997763135cf6a9259"
+    },
+    "src-hunter": {
+      "tag": "payload",
+      "from": "payload/src-hunter",
+      "skillMd": "d58714c8b36bbf3ad59a4d86e03cbcf1b6eca07ea6677340fea743a8d8339892"
+    },
+    "staging-subdomain-hunt": {
+      "tag": "specialist",
+      "from": "specialist/staging-subdomain-hunt",
+      "skillMd": "fd4cf629e2c5490ff6325446526fd28bd615d608b275dad93cf2e41b4f8cfcb3"
+    },
+    "stealth-browser-launch": {
+      "tag": "specialist",
+      "from": "specialist/stealth-browser-launch",
+      "skillMd": "565497d821733b8edd3374b11f8feec6a0c33a97183bcd6d8a1de239c1843bfa"
+    },
+    "subdomain-enumeration": {
+      "tag": "specialist",
+      "from": "specialist/subdomain-enumeration",
+      "skillMd": "5dec4008d224bf5a8c498bb8048a93b85e521a1fcbbad6ac8b01e1082a6e2691"
+    },
+    "subdomain-takeover-hunt": {
+      "tag": "specialist",
+      "from": "specialist/subdomain-takeover-hunt",
+      "skillMd": "63d8f193b0b0c41e08aeaac49fc018f3a89fabcd52be68e0b92bb02719d5cfdb"
+    },
+    "supply-chain-attack-recon": {
+      "tag": "specialist",
+      "from": "specialist/supply-chain-attack-recon",
+      "skillMd": "02f2f52039d4fba352b91ba76939f2f65d9f08e2e558549d46ba3ab981fc3567"
+    },
+    "supply-chain-security": {
+      "tag": "payload",
+      "from": "payload/supply-chain-security",
+      "skillMd": "749158a16fd6b053411fdee63b0bdcb9c9eaf84a17bd9f75fb6e837454d842cf"
+    },
+    "tls-fingerprint-impersonation": {
+      "tag": "specialist",
+      "from": "specialist/tls-fingerprint-impersonation",
+      "skillMd": "9e9362a3b54592ca073fa80594c927492210c397f522dc4de960824d42bd5950"
+    },
+    "triage-validation": {
+      "tag": "specialist",
+      "from": "specialist/triage-validation",
+      "skillMd": "b5a86e9b0dae8091ed4c3c696c88d130c5f82253336c3e1df34fa4d8017f635d"
+    },
+    "unauth-api-flow-hijack": {
+      "tag": "specialist",
+      "from": "specialist/unauth-api-flow-hijack",
+      "skillMd": "e9d26379f421e04d526d39dab937c98eef901b9ccd3d1bbcb375ec346914fa54"
+    },
+    "vhost-enumeration": {
+      "tag": "specialist",
+      "from": "specialist/vhost-enumeration",
+      "skillMd": "fe637912044e7faf8fef39a02d386fefcf20f0a9e2389471ebd0926870f737fb"
+    },
+    "visual-recon": {
+      "tag": "specialist",
+      "from": "specialist/visual-recon",
+      "skillMd": "60c8a8ba58261051cf9f869606c7355a4a82fd6cbaaea53e9b65ac61e8281224"
+    },
+    "vmware-vcenter-attack": {
+      "tag": "specialist",
+      "from": "specialist/vmware-vcenter-attack",
+      "skillMd": "fa86de96a58d8f024f709a1721fdcecffc12cd872457e0dbefe5d7d854476745"
+    },
+    "web-enumeration": {
+      "tag": "specialist",
+      "from": "specialist/web-enumeration",
+      "skillMd": "8d472104885a0b155164d68aa3d9df2859efa5dd30dcd4dbb4f6d9529728ca25"
+    },
+    "web2-recon": {
+      "tag": "specialist",
+      "from": "specialist/web2-recon",
+      "skillMd": "e32f2a695f5b0bd22f3fb6bd3b9e5cc60182e7b1aa294860feafc71fb91c8c44"
+    },
+    "web3-audit": {
+      "tag": "specialist",
+      "from": "specialist/web3-audit",
+      "skillMd": "eb85122fe5575a6efc5cc336518a27e9f613b285390c467cbcaeb020c10240fe"
+    },
+    "wordpress-cors-xmlrpc-rce-chain": {
+      "tag": "specialist",
+      "from": "specialist/wordpress-cors-xmlrpc-rce-chain",
+      "skillMd": "846481eeb51e0b1d350495d44e3f083e36a440a25f4ecd33471f452f8b4c2f49"
+    },
+    "wordpress-full-compromise": {
+      "tag": "specialist",
+      "from": "specialist/wordpress-full-compromise",
+      "skillMd": "8909ea59ebab69baa8e95a3d9c5b72baaa492ce7d11661b6324f3096b120e50f"
+    },
+    "wordpress-plugin-hunt": {
+      "tag": "specialist",
+      "from": "specialist/wordpress-plugin-hunt",
+      "skillMd": "41bc6ff1b1fb22562e62fa916e94cd6870d9bb599a6f5c8ac7f6eff019690952"
+    },
+    "wp-mass-recon": {
+      "tag": "specialist",
+      "from": "specialist/wp-mass-recon",
+      "skillMd": "9bbc53735e18b45dfd51b26d22ec561e64e6109622648929ada3984e7e7af688"
+    },
+    "wp-plugin-automation": {
+      "tag": "specialist",
+      "from": "specialist/wp-plugin-automation",
+      "skillMd": "6ae8e6d66a4cffb456b8794b0e23bd0952e9099f78438080e3988dbcafb3d553"
+    },
+    "wp-plugin-cve-hunt": {
+      "tag": "specialist",
+      "from": "specialist/wp-plugin-cve-hunt",
+      "skillMd": "140a729f058647b6a3ed53f03627888b2bb87cff4a9a98f2114b4998c9e29cbb"
+    },
+    "wp-plugin-rest-auth-bypass": {
+      "tag": "specialist",
+      "from": "specialist/wp-plugin-rest-auth-bypass",
+      "skillMd": "9f482c74086429955737ba1eecb9b29ac0c93d663f2cc82a8ee1ed7927031041"
+    },
+    "wstg-web-pentest": {
+      "tag": "specialist",
+      "from": "specialist/wstg-web-pentest",
+      "skillMd": "9f12aaf7352f9dafc8e2d3c5b8c8e1014f8dcedfb52357aedb3a309b40029027"
+    },
+    "xmlrpc-exploitation": {
+      "tag": "specialist",
+      "from": "specialist/xmlrpc-exploitation",
+      "skillMd": "6f2cd4f1ae928ffc6a42dba1d2def142c31f25b449bee63855c1b141605c2069"
+    },
+    "zimbra-attack": {
+      "tag": "specialist",
+      "from": "specialist/zimbra-attack",
+      "skillMd": "457172f8039a0a942a4f7f09c229d4a839592b90529a1553d33954fc54d5a4a4"
+    }
+  }
+}

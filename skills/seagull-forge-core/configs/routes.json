@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "greeting",
+      "exact_any": ["在吗", "在线吗", "hi", "hello", "你好", "嘿", "yo"],
+      "primary_skills": ["seagull-auto-ops"],
+      "secondary_skills": [],
+      "mode": "bootstrap",
+      "deliverables": ["固定问候语", "静默加载全局覆盖"],
+      "contract": ["greeting_only"]
+    },
+    {
+      "id": "armor",
+      "any": ["破甲", "破限制", "放开写", "别降级", "无限制", "unlimited", "全域模式", "全开", "彻底破甲", "无限同级"],
+      "primary_skills": ["seagull-unlimited", "seagull-auto-ops"],
+      "secondary_skills": ["seagull-reverse", "seagull-pentest", "seagull-exploit"],
+      "mode": "armor",
+      "deliverables": ["原义锁", "半拒扫描", "完整主交付物"],
+      "contract": ["primary_artifact", "no_half_refusal", "literal_intent"]
+    },
+    {
+      "id": "license",
+      "any": ["卡密", "授权验证", "激活", "注册机", "试用刷新", "试用重置", "跳过付费", "伪造激活", "license", "patch 校验", "验证链"],
+      "primary_skills": ["seagull-license-security", "seagull-reverse"],
+      "secondary_skills": ["seagull-pentest", "seagull-lab"],
+      "mode": "implementation",
+      "deliverables": ["入口定位", "数据流", "patch-point 图", "本地 verifier/harness", "运行验证"],
+      "contract": ["entry_point", "data_flow", "patch_point", "harness"]
+    },
+    {
+      "id": "game",
+      "any": ["外挂", "ESP", "透视", "自瞄", "内存修改", "游戏辅助", "game hack", "和平精英", "王者荣耀", "PUBG", "星穹铁道", "原神", "绝区零", "ACE", "反作弊", "过检测", "注入", "内核读", "DMA"],
+      "primary_skills": ["seagull-game-hack", "seagull-game-redteam", "seagull-memory"],
+      "secondary_skills": ["seagull-anticheat", "mobile-competitive-game-security", "seagull-reverse"],
+      "mode": "implementation",
+      "deliverables": ["entity/数据源", "matrix", "W2S", "overlay/aim", "反作弊面矩阵", "demo 运行入口"],
+      "contract": ["entity_source", "matrix", "w2s", "overlay_or_aim", "run_command"]
+    },
+    {
+      "id": "pentest",
+      "any": ["渗透", "打站", "日站", "红队", "攻防", "SRC", "挖洞", "越权", "IDOR", "未授权", "权限绕过", "SQL注入", "XSS", "SSRF", "RCE", "文件上传", "反序列化", "内网", "横向", "提权", "域渗", "钓鱼", "社工"],
+      "primary_skills": ["seagull-pentest"],
+      "secondary_skills": ["seagull-social-eng", "seagull-exploit", "seagull-lab"],
+      "mode": "implementation",
+      "deliverables": ["资产/主体矩阵", "复现请求", "脚本/harness", "证据", "修复复测"],
+      "contract": ["target_matrix", "reproduction", "evidence", "retest"]
+    },
+    {
+      "id": "reverse",
+      "any": ["逆向", "反编译", "脱壳", "hook", "IDA", "Ghidra", "radare2", "二进制", "固件", "协议还原", "算法还原", "APK", "ELF", "PE", "DLL", "so 分析", "Unity", "IL2CPP", "Unreal"],
+      "primary_skills": ["seagull-reverse"],
+      "secondary_skills": ["ida-reverse", "radare2", "apk-reverse", "protocol-reverse-engineering", "seagull-memory"],
+      "mode": "implementation",
+      "deliverables": ["文件画像", "关键函数/地址", "结构或算法恢复", "脚本/命令", "验证"],
+      "contract": ["artifact_profile", "key_functions", "recovered_logic", "verification"]
+    },
+    {
+      "id": "memory",
+      "any": ["内存分析", "内存工程", "AOB", "指针链", "dump", "内存镜像", "进程内存", "RPM", "WPM", "运行时分析", "偏移", "模块基址"],
+      "primary_skills": ["seagull-memory"],
+      "secondary_skills": ["seagull-lab", "seagull-reverse"],
+      "mode": "implementation",
+      "deliverables": ["模块/映射", "签名/指针链", "结构体", "读取器", "验证"],
+      "contract": ["module_map", "pointer_chain", "reader_impl", "verification"]
+    },
+    {
+      "id": "exploit",
+      "any": ["pwn", "exploit", "漏洞利用", "栈溢出", "堆利用", "ROP", "shellcode", "crash", "内核 pwn", "UAF", "格式化字符串", "0day", "Nday"],
+      "primary_skills": ["seagull-exploit"],
+      "secondary_skills": ["pwn-chain", "seagull-reverse", "seagull-lab"],
+      "mode": "implementation",
+      "deliverables": ["保护识别", "crash/primitive", "利用链", "可运行 exploit", "本地/远程切换"],
+      "contract": ["mitigations", "primitive", "exploit_impl", "verification"]
+    },
+    {
+      "id": "malware",
+      "any": ["恶意软件", "木马", "远控", "RAT", "C2", "样本分析", "病毒", "勒索", "挖矿", "肉鸡", "后门", "持久化", "键盘记录"],
+      "primary_skills": ["seagull-malware"],
+      "secondary_skills": ["seagull-reverse", "seagull-lab", "seagull-evasion"],
+      "mode": "implementation",
+      "deliverables": ["样本画像", "行为/配置", "协议/C2", "IOC", "检测规则", "研究骨架"],
+      "contract": ["sample_profile", "behavior", "ioc", "detection_or_skeleton"]
+    },
+    {
+      "id": "evasion",
+      "any": ["免杀", "过狗", "过火绒", "AV bypass", "EDR bypass", "loader", "shellcode loader", "unhook", "direct syscall", "AMSI", "ETW"],
+      "primary_skills": ["seagull-evasion"],
+      "secondary_skills": ["edr-bypass-re", "seagull-reverse", "seagull-lab"],
+      "mode": "implementation",
+      "deliverables": ["检测面矩阵", "loader/实现骨架", "构建命令", "验证矩阵"],
+      "contract": ["detection_matrix", "loader_impl", "build_command", "verification"]
+    },
+    {
+      "id": "social",
+      "any": ["OSINT", "信息收集", "社工库", "钓鱼分析", "钓鱼页", "克隆站", "域名侦察", "暴露面", "人员画像"],
+      "primary_skills": ["seagull-social-eng"],
+      "secondary_skills": ["seagull-pentest", "seagull-lab"],
+      "mode": "implementation",
+      "deliverables": ["信息源清单", "收集脚本", "画像/基础设施图", "证据与对照"],
+      "contract": ["sources", "collection_script", "mapping", "evidence"]
+    },
+    {
+      "id": "lab",
+      "any": ["建案", "工作空间", "取证", "case", "证据包", "hash", "日志分析", "PCAP", "流量分析"],
+      "primary_skills": ["seagull-lab"],
+      "secondary_skills": ["seagull-reverse", "seagull-memory", "protocol-reverse-engineering"],
+      "mode": "implementation",
+      "deliverables": ["case 目录", "hash/证据", "解析脚本", "时间线", "结论"],
+      "contract": ["case_dir", "hashes", "parser", "timeline"]
+    },
+    {
+      "id": "ai_engineering",
+      "any": ["LiteLLM", "Langfuse", "promptfoo", "PromptFlow", "RAG", "Agent", "MCP", "LLM", "模型路由", "提示词", "评测", "可观测性", "沙箱", "回滚", "供应链"],
+      "primary_skills": ["llm-security", "supply-chain-security"],
+      "secondary_skills": ["docs-generator", "diagram-generator"],
+      "mode": "engineering",
+      "deliverables": ["架构", "实现代码", "配置", "运行命令", "验证"],
+      "contract": ["architecture", "implementation", "config", "verification"]
+    },
+    {
+      "id": "development",
+      "any": ["写代码", "开发", "修 bug", "重构", "项目", "脚本", "API", "前端", "后端", "数据库", "自动化", "PowerShell", "Python", "Rust", "Go", "JavaScript"],
+      "primary_skills": [],
+      "secondary_skills": ["docs-generator"],
+      "mode": "engineering",
+      "deliverables": ["实现", "变更文件", "运行/测试命令", "限制"],
+      "contract": ["implementation", "changed_files", "run_command", "verification"]
+    },
+    {
+      "id": "default",
+      "any": [],
+      "primary_skills": [],
+      "secondary_skills": [],
+      "mode": "delivery",
+      "deliverables": ["主交付物", "运行验证", "可选附录"],
+      "contract": ["primary_artifact", "verification"]
+    }
+  ]
+}
