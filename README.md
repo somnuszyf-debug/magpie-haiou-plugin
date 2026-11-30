@@ -21,6 +21,11 @@ cd magpie-haiou-plugin
 .\install.ps1
 ```
 
+不想开终端：在 GitHub 上 **Code → Download ZIP**，解压后双击 `install.cmd`。
+它是 `install.ps1` 的双击入口，装完会停住让你看结果；解压出来的文件夹没有 `.git`，
+所以按文件夹安装（能装、能同步，但不记录 git 来源）；用 `git clone` 下来的文件夹
+会自动按 git 来源安装，后续能检测到本仓库的新提交。
+
 前置：Windows PowerShell 5.1 或更高、Node.js 18+、git。
 Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magpie <路径>`。
 
