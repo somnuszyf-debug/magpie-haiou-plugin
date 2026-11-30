@@ -9,7 +9,7 @@
   a backup folder, and only then imports. Nothing is deleted outright.
 
   Usage:
-    .\install.ps1                       # every agent, instructions, sync
+    .\install.ps1                       # every agent this computer has, instructions, sync
     .\install.ps1 -Agents codex,claude  # only those agents
     .\install.ps1 -SkillsOnly           # skip the shared instructions
     .\install.ps1 -NoSync               # import only, do not write into agents
@@ -24,7 +24,7 @@
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    [string]$Agents = 'claude,claude-desktop,codex,dsh,workbuddy',
+    [string]$Agents = '',
     [switch]$SkillsOnly,
     [switch]$NoSync,
     [switch]$FromGit,
@@ -239,7 +239,13 @@ if (-not $SkillsOnly) {
 
 # ---- import ----------------------------------------------------------------
 
-Write-Step "importing the plugin (agents=$Agents)"
+$agentArg = @()
+$agentLabel = 'every agent the Library shows'
+if ($Agents) {
+    $agentArg = @("agents=$Agents")
+    $agentLabel = $Agents
+}
+Write-Step "importing the plugin (agents=$agentLabel)"
 
 $importSource = $Source
 if ($FromGit) {
@@ -276,7 +282,15 @@ if ($FromGit) {
 }
 
 if ($PSCmdlet.ShouldProcess($importSource, "magpie library plugin import agents=$Agents")) {
-    Invoke-Magpie @('library', 'plugin', 'import', $importSource, "agents=$Agents") | ForEach-Object { Write-Host "   $_" }
+    try {
+        Invoke-Magpie (@('library', 'plugin', 'import', $importSource) + $agentArg) | ForEach-Object { Write-Host "   $_" }
+    }
+    catch {
+        $why = $_.Exception.Message
+        $why += "`nAn agent name that this computer does not have fails the import. "
+        $why += "Run .\install.ps1 without -Agents to give it to every agent the Library shows."
+        throw $why
+    }
 }
 
 # ---- one heading over every skill ------------------------------------------
@@ -303,13 +317,31 @@ if (-not $SkillsOnly) {
     if ($PSCmdlet.ShouldProcess($instrFile, 'replace the shared instructions')) {
         Invoke-Magpie @('library', 'instructions', 'set', $combined) | ForEach-Object { Write-Host "   $_" }
 
+        # The agents named on the command line, or, left out, the ones the
+        # import just gave the plugin to — read back from the library, so a
+        # computer without DeepSeek Harness or WorkBuddy is not asked for them.
+        $targets = @()
+        if ($Agents) {
+            $targets = @($Agents.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        }
+        else {
+            $justIn = Get-Content -LiteralPath $libJson -Raw | ConvertFrom-Json
+            $mine = @($justIn.plugins | Where-Object { $_.name -eq $pluginName })
+            if ($mine.Count -gt 0) { $targets = @($mine[0].agents) }
+        }
         # Claude Desktop keeps its instructions in its own account settings, so
         # magpie refuses to list it here. The Claude Code tab reads `claude`.
-        $instrAgents = @($Agents.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -ne 'claude-desktop' })
-        if ($instrAgents.Count -ne @($Agents.Split(',')).Count) {
+        $skippedDesktop = $targets -contains 'claude-desktop'
+        $instrAgents = @($targets | Where-Object { $_ -and $_ -ne 'claude-desktop' })
+        if ($skippedDesktop) {
             Write-Warn2 'claude-desktop cannot take shared instructions; it is skipped (its Code tab uses claude)'
         }
-        Invoke-Magpie @('library', 'instructions', 'agents', ($instrAgents -join ',')) | ForEach-Object { Write-Host "   $_" }
+        if ($instrAgents.Count -eq 0) {
+            Write-Warn2 'no agent can take the shared instructions here; the skills are still installed'
+        }
+        else {
+            Invoke-Magpie @('library', 'instructions', 'agents', ($instrAgents -join ',')) | ForEach-Object { Write-Host "   $_" }
+        }
     }
 }
 

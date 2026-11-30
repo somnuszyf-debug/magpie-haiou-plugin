@@ -77,6 +77,9 @@ Magpie 只会把「按来源」的组拆成上面那些分区，用户自建组�
 .\install.ps1 -WhatIf            # 只打印计划，什么都不改
 ```
 
+不带 `-Agents` 时它给「本机 Library 里现有的所有 agent」，
+不会写死 `dsh`、`workbuddy` 这类对方可能没装的 agent（写了不存在的名字 Magpie 会直接报错）。
+
 只重建分组、不重装（例如手工把技能拆出组之后）：
 
 ```powershell
