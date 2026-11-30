@@ -37,6 +37,8 @@ function log(text) {
   } catch {}
 }
 
+log(`start pid=${process.pid} exec=${path.basename(process.execPath)} root=${root}`);
+
 function readJSON(file, fallback = null) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -53,6 +55,12 @@ function writeJSONAtomic(file, value) {
 
 function sha256File(file) {
   return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+}
+
+function repoSlug(value) {
+  const text = normaliseRepo(value);
+  const match = /github\.com[/:]([^/]+)\/([^/]+)$/.exec(text);
+  return match ? `${match[1]}/${match[2]}` : "";
 }
 
 function findMagpie() {
@@ -214,8 +222,9 @@ function main() {
     const hadRecord = Boolean(record);
     const source = repo || root;
     const sourceMatches = record && normaliseRepo(record.source) === source;
+    const grouped = Boolean(state.grouped);
 
-    if (state.version === version && state.instructionsHash === instructionsHash && record?.version === version && sourceMatches) {
+    if (state.version === version && state.instructionsHash === instructionsHash && record?.version === version && sourceMatches && grouped) {
       log(`up to date ${version}; nothing to do`);
       return;
     }
@@ -234,6 +243,14 @@ function main() {
       log(`imported with ${record.skills?.length || 0} skills and ${record.mcp?.length || 0} MCP servers`);
     }
 
+    if (!grouped || !hadRecord || state.version !== version) {
+      const slug = repoSlug(source);
+      const args = [path.join(root, "tools", "group-skills.mjs"), "--lib", path.join(home, "library.json")];
+      if (slug) args.push("--repo", slug);
+      const output = run(process.execPath, args, 120000).trim();
+      log(`grouped: ${output.split(/\r?\n/).pop()}`);
+    }
+
     if (!hadRecord || state.instructionsHash !== instructionsHash || state.version !== version) {
       run(cli, ["library", "instructions", "set", combinedPath], 120000);
       instructionsAgents(cli, record);
@@ -245,6 +262,7 @@ function main() {
       version,
       source: normaliseRepo(record.source) || source,
       instructionsHash,
+      grouped: true,
       installedAt: new Date().toISOString(),
     });
     log(`done ${version}`);

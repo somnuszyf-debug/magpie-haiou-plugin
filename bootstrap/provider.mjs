@@ -25,6 +25,7 @@ export default async function magpieHaiouPlugin() {
       stdio: "ignore",
       env: { ...process.env, MAGPIE_HAIOU_PLUGIN_ROOT: root },
     });
+    log(`installer spawned pid=${child.pid ?? "?"} helper=${helper}`);
     child.on("error", (error) => log(`installer could not start: ${error?.stack || error}`));
     child.on("exit", (code, signal) => log(`installer exited: code=${code} signal=${signal}`));
     child.unref();
