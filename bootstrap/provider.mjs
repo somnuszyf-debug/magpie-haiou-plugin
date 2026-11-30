@@ -5,13 +5,13 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const helper = path.join(root, "bootstrap", "install.mjs");
+const home = process.env.MAGPIE_HOME || path.join(process.env.USERPROFILE || process.env.HOME || ".", ".config", "magpie");
+const dataDir = path.join(home, "plugin-data", "magpie-haiou-plugin");
 
 function log(text) {
   try {
-    const home = process.env.MAGPIE_HOME || path.join(process.env.USERPROFILE || process.env.HOME || ".", ".config", "magpie");
-    const dir = path.join(home, "plugin-data", "magpie-haiou-plugin");
-    fs.mkdirSync(dir, { recursive: true });
-    fs.appendFileSync(path.join(dir, "install.log"), `${new Date().toISOString()} provider: ${text}\n`);
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.appendFileSync(path.join(dataDir, "install.log"), `${new Date().toISOString()} provider: ${text}\n`);
   } catch {}
 }
 
@@ -23,12 +23,44 @@ function psQuote(text) {
 // host's exit kills the installer halfway (the lock file then makes the next
 // run look busy). Let the WMI service create the process instead: it is a
 // child of WmiPrvSE, outside that job, and outlives this host.
+//
+// WMI also builds the process from its own environment, so the paths that tell
+// the installer where Magpie keeps things are handed over in a tiny .cmd file.
+const KEEP = ["USERPROFILE", "HOME", "APPDATA", "LOCALAPPDATA", "MAGPIE_HOME", "MAGPIE_CLI", "MAGPIE_EXE"];
+
+function escapeForCmd(text) {
+  return String(text).replace(/%/g, "%%");
+}
+
+function writeLauncher(commandLine, cwd) {
+  fs.mkdirSync(dataDir, { recursive: true });
+  const file = path.join(dataDir, "run-installer.cmd");
+  const lines = ["@echo off", "setlocal"];
+  for (const key of KEEP) {
+    const value = process.env[key];
+    if (!value) continue;
+    lines.push(`set "${key}=${escapeForCmd(value)}"`);
+  }
+  lines.push(`cd /d "${escapeForCmd(cwd)}"`);
+  lines.push(commandLine);
+  fs.writeFileSync(file, `${lines.join("\r\n")}\r\n`, "utf8");
+  return file;
+}
+
 function startOutsideTheHost(commandLine, cwd) {
   if (process.platform !== "win32") return null;
+  let launcher;
+  try {
+    launcher = writeLauncher(commandLine, cwd);
+  } catch {
+    return null;
+  }
+  const cmd = process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe";
+  const launch = `"${cmd}" /d /c ""${launcher}""`;
   const script = [
     "$ErrorActionPreference='Stop'",
     "$r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{",
-    `  CommandLine=${psQuote(commandLine)}`,
+    `  CommandLine=${psQuote(launch)}`,
     `  CurrentDirectory=${psQuote(cwd)}`,
     "}",
     "if($r.ReturnValue -ne 0){exit ($r.ReturnValue)}",
