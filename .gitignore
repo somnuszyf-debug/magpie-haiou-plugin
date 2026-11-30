@@ -9,6 +9,10 @@ dist/
 *.bak
 
 __pycache__/
+# …except the bytecode that ships inside the release executable: it is part of
+# the skill tree, and leaving it out would make verify --exe report it missing.
+!skills/seagull-forge-core/scripts/seagull_forge/__pycache__/
+!skills/seagull-forge-core/scripts/seagull_forge/__pycache__/*.pyc
 node_modules/
 .DS_Store
 Thumbs.db

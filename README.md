@@ -32,7 +32,7 @@ Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magp
 |---|---|---|
 | 技能目录 | 335 | `library/skills/<名字>/`，再由 Magpie 分发到各 agent |
 | 共享指令 | 1 份 | `library/instructions.md`，由 4 个 agent 共享 |
-| 上游溯源 | 928 个文件的哈希 | `upstream.json` |
+| 上游溯源 | 335 个 SKILL.md 的哈希与逐文件清单 | `upstream.json` |
 
 335 个技能 = 上游 payload 84 个 + specialist 250 个，加本插件补充的 `reverse-engineer-anything` 1 个，全部在列。
 
@@ -198,7 +198,7 @@ node tools\selftest.mjs                                 # 更新检查的三条�
 |---|---|
 | 技能目录 | 335 |
 | 文件总数 | 928 |
-| 与二进制逐字节一致 | 921 |
+| 与二进制逐字节一致 | 919 |
 | 仅差 frontmatter `name:` 一行 | 2 |
 
 那 2 个不是删改正文，是**目录名和 frontmatter 对不上**——Magpie 用目录名识别技能，
