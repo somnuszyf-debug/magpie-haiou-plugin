@@ -41,6 +41,20 @@ github:somnuszyf-debug/magpie-haiou-plugin
 重复安装同一个地址就是更新：`state.json` 里的版本或指令哈希变了才会重新导入，
 否则日志只写一行 `up to date`。
 
+插件代码本身要更新（不是技能内容）时，用：
+
+```powershell
+magpie plugin update
+```
+
+它只更新插件包；随后插件加载时的钩子会把新版本重新导入 Library。
+如果某台机器上 `plugin update` 没有拉到新提交，`magpie plugin rm <地址>` 再
+`magpie plugin add <地址>` 即可强制重取。
+
+单插件安装不需要额外装 Node：自举脚本跑在 Magpie 自带的 Bun 上。
+只有 `rea` MCP 本身需要 Node.js 22.19+/24.11+/26+，没有 Node 时其余技能与共享指令照常安装，
+REA 会在装好 Node 后随下一次启动可用。
+
 > ⚠️ 不要用 **Library → Claude 插件** 那个导入框。它只导入技能和 MCP，
 > 不会加载 provider 钩子，因此不会写共享指令。单插件全装只认 **插件 / 发现** 页。
 
