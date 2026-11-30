@@ -160,20 +160,48 @@ function instructionsAgents(cli, record) {
   return valid;
 }
 
+// A lock left behind by a killed process (host restart, plugin reinstall) must
+// not silence the installer. Liveness is decided by the PID written in the
+// file; a lock older than 30 minutes is stale even if that PID was reused.
+function lockOwner() {
+  let pid = null;
+  try {
+    pid = Number(fs.readFileSync(lockPath, "utf8").trim().split(/\s+/)[0]) || null;
+  } catch {}
+  try {
+    if (Date.now() - fs.statSync(lockPath).mtimeMs > 30 * 60 * 1000) return { pid, alive: false };
+  } catch {
+    return { pid, alive: false };
+  }
+  if (!pid) return { pid, alive: false };
+  try {
+    process.kill(pid, 0);
+    return { pid, alive: true };
+  } catch (error) {
+    return { pid, alive: error?.code === "EPERM" };
+  }
+}
+
 function main() {
   let lock = null;
-  try {
-    lock = fs.openSync(lockPath, "wx");
-  } catch {
+  for (let attempt = 0; attempt < 2 && lock === null; attempt += 1) {
     try {
-      const age = Date.now() - fs.statSync(lockPath).mtimeMs;
-      if (age < 30 * 60 * 1000) return;
-      fs.unlinkSync(lockPath);
       lock = fs.openSync(lockPath, "wx");
     } catch {
-      return;
+      const owner = lockOwner();
+      if (owner.alive) {
+        log(`another installer is already running (pid ${owner.pid}); skipping`);
+        return;
+      }
+      log(`clearing a stale install lock (pid ${owner.pid ?? "?"}); retrying`);
+      try {
+        fs.unlinkSync(lockPath);
+      } catch {
+        return;
+      }
     }
   }
+  if (lock === null) return;
 
   try {
     fs.writeFileSync(lock, `${process.pid}\n${new Date().toISOString()}\n`);
