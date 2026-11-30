@@ -8,13 +8,45 @@
 
 ---
 
-## 一句话安装
+## 一句话安装：只装一个插件
 
-```powershell
-irm https://raw.githubusercontent.com/somnuszyf-debug/magpie-haiou-plugin/main/install.ps1.bootstrap | iex
+打开 Magpie → **扩展 / 插件** → **发现** → 页面底部的「已有想装的？」输入框，
+填下面这行，点 **安装**：
+
+```text
+github:somnuszyf-debug/magpie-haiou-plugin
 ```
 
-或者克隆下来自己跑：
+装完等十几秒（首次要导入 335 个技能并下载 REA 依赖），Magpie 会自己完成：
+
+1. 把 335 个技能导入 Library，并按 10 个分区归组；
+2. 注册 `rea` MCP（REA 6.7.0，207 个工具）；
+3. 把两份海鸥指令合成一份共享指令，发给 `claude`、`codex`、`dsh`、`workbuddy`；
+4. 执行 `magpie library sync`，把技能和 MCP 写到这些 agent 的配置里。
+
+其他机器同样只需这一行，不用开终端、不用跑脚本。
+
+原理：Magpie 的 Library 插件格式里确实**没有「共享指令」字段**，但 Magpie 的
+**provider 插件**会在加载时执行 `package.json` 的 `main`。本插件的
+`bootstrap/provider.mjs` 就挂在这个加载钩子上，后台调用 Magpie 官方 CLI
+（`library plugin import` / `library instructions set` / `library instructions agents` /
+`library sync`）完成剩下的事。全程不改 Magpie 本体。
+
+安装日志（出问题先看它）：
+
+```text
+%USERPROFILE%\.config\magpie\plugin-data\magpie-haiou-plugin\install.log
+```
+
+重复安装同一个地址就是更新：`state.json` 里的版本或指令哈希变了才会重新导入，
+否则日志只写一行 `up to date`。
+
+> ⚠️ 不要用 **Library → Claude 插件** 那个导入框。它只导入技能和 MCP，
+> 不会加载 provider 钩子，因此不会写共享指令。单插件全装只认 **插件 / 发现** 页。
+
+### 本地/离线备用
+
+不能联网，或者要从本地改过的源码装：
 
 ```powershell
 git clone https://github.com/somnuszyf-debug/magpie-haiou-plugin
@@ -66,10 +98,10 @@ Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magp
 开着 Magpie 的 MCP 路由时，这些 agent 通过 `magpie` 路由调用 REA；
 Claude Desktop 不支持路由，它的配置里会保留一条直接的 `rea` 条目。
 
-如果只在 Magpie 的插件页导入仓库或文件夹，Magpie 会装好 335 个技能和 `rea` MCP；
-但**当前 Magpie 插件格式没有“共享指令”这一项**，所以两份海鸥指令
-（`AGENTS.md` + `system-prompt.md`）仍要由 `install.ps1` 写入，
-或在 Magpie 的“指令”页手工设置。`install.ps1` 还会处理旧 REA 接管和 agent 分发。
+共享指令不是由 Library 插件格式声明，而是由插件的 provider 钩子调用
+`magpie library instructions set` 写入；所以**插件页装一次就够了**。
+`install.ps1` 现在只是本地/离线备用入口，额外多做一件事：接管本机早先由海鸥工坊装的
+REA 运行时（复用 `GHIDRA_INSTALL_DIR` / `JAVA_HOME` / `REA_RIZIN_COMMAND`，不重复下载）。
 
 335 个技能在 Library 页仍是
 `competition / ctf / hunt / offensive / recon / reverse / seagull / wordpress / wp / 其他`
@@ -160,27 +192,28 @@ behind        负载真变了 → 退出码 10
 
 ---
 
-## 装给别人用：四条路径
+## 装给别人用：五种路径
 
 先说结论：**Magpie 没有 `plugin update`。** 更新只有一个动作——
-用**同一个 git 地址、同一个插件名**再 `import` 一次，它会原地替换。
+用**同一个 git 地址、同一个插件名**再装一次，它会原地替换。
 
 `magpie library skill update <名字>` 对插件里的技能无效，实测输出是
 `isn't from GitHub or a git repository; it's kept as it is`；
 `library skill auto-update on` 对它们同样无效。这不是配置问题，是插件技能的来源类型决定的。
 
-| 路径 | 前提 | 安装命令 | 能感知插件更新 |
+| 路径 | 前提 | 安装动作 | 装了什么 | 能感知更新 |
 |---|---|---|---|
-| ① 别人装你发布的仓库 | 你把仓库推到 GitHub | `magpie library plugin import https://github.com/somnuszyf-debug/magpie-haiou-plugin agents=claude,codex,dsh,workbuddy` | 能，`check-plugin` 零配置 |
-| ② 对方从源码装 | 对方 clone 了这个仓库 | `.\install.ps1 -FromGit` | 能，source 记成 git 地址 |
-| ③ 对方只有文件夹 | 拷一个目录过去 | `magpie library plugin import <文件夹> agents=…` | 不能，`check-plugin` 报 `unknown` |
-| ④ 官方市场上架 | — | 目前做不到，见下 | — |
+| ⓪ **单插件全装（推荐）** | 对方能上网 | 插件页输入 `github:somnuszyf-debug/magpie-haiou-plugin` | 技能 + REA MCP + 共享指令 + 分发 | 能，重装同一地址即可 |
+| ① 只导技能与 MCP | 对方能上网 | `magpie library plugin import https://github.com/somnuszyf-debug/magpie-haiou-plugin agents=claude,codex,dsh,workbuddy` | 技能 + REA MCP（**不含共享指令**） | 能，`check-plugin` 零配置 |
+| ② 对方从源码装 | 对方 clone 了这个仓库 | `.\install.ps1` 或 `.\install.ps1 -FromGit` | 同 ⓪，另接管旧 REA | 能，source 记成 git 地址 |
+| ③ 对方只有文件夹 | 拷一个目录过去 | `magpie library plugin import <文件夹> agents=…` | 技能 + REA MCP（不含共享指令） | 不能，`check-plugin` 报 `unknown` |
+| ④ 官方市场上架 | — | 目前做不到，见下 | — | — |
 
 ### 为什么官方市场不收
 
 `magpie-community/plugins` 的 `index.json` 共 120 个包，`kind` 只有
 `agent` / `gateway` / `middleware` / `opencode-*-auth` / `page` / `tools`——
-**没有 `skills` 这一种**。纯技能包进不了官方市场，所以只能走 ①②③。
+**没有 `skills` 这一种**。纯技能包进不了官方市场，所以只能走 ⓪①②③。
 
 如果你的仓库根目录同时有 `.claude-plugin/plugin.json` 和 `.claude-plugin/marketplace.json`，
 Magpie 会把仓库当成「只有一个插件的市场」，`import` 依然可用；本仓库两个都放了。
@@ -278,6 +311,10 @@ Magpie 没有 `library plugin rm`，所以卸载是「改 `library.json` + 把�
 ## 目录结构
 
 ```text
+package.json                 provider 插件入口（main → bootstrap/provider.mjs）
+bootstrap/
+  provider.mjs               插件加载钩子：拉起下面的自举脚本
+  install.mjs                调用 Magpie CLI：import → instructions → sync
 .mcp.json                    Magpie 读取的 REA MCP 清单
 .claude-plugin/plugin.json   Magpie 认的插件清单
 skills/<名字>/SKILL.md       335 个技能（334 个正文逐字节来自上游 + 1 个 extras）

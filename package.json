@@ -1,0 +1,19 @@
+{
+  "name": "magpie-haiou-plugin",
+  "version": "4.29.11-oss",
+  "private": true,
+  "type": "module",
+  "main": "bootstrap/provider.mjs",
+  "description": "海鸥工坊 (Seagull Workshop) Magpie 全量插件：技能、REA MCP 与共享指令一次安装。",
+  "homepage": "https://github.com/somnuszyf-debug/magpie-haiou-plugin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/somnuszyf-debug/magpie-haiou-plugin.git"
+  },
+  "keywords": [
+    "seagull",
+    "haiou",
+    "skills",
+    "magpie"
+  ]
+}
