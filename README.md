@@ -48,18 +48,26 @@ Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magp
 默认分发给 `claude`、`claude-desktop`、`codex`、`dsh`、`workbuddy`；
 共享指令给 `claude`、`codex`、`dsh`、`workbuddy`（`claude-desktop` 的指令存在它自己的账号设置里，Magpie 会拒绝）。
 
-335 个技能在 Library 页归到一个组头下，组头下面仍是
+335 个技能在 Library 页仍是
 `competition / ctf / hunt / offensive / recon / reverse / seagull / wordpress / wp / 其他`
-这 10 个分区。组头一次点「全部」或某个 agent 的 chip，就是这 335 个技能全给；
-每个分区自己也有「全部」和 chip，可以只给一个分区。
+这 10 个分区，每个分区自带「全部」和 agent chip，可以只给一个分区。
+
+这里有个 Magpie 的固定行为要说明：**只有 2 个以上来源组时它才画组头**。
+本库 335 个技能全部来自同一个来源（本插件仓库），所以页面不再画 `haiou`
+那一行组头，而是直接把 10 个分区铺开——之前那个 `haiou` 组头之所以出现，
+是因为当时 `reverse-engineer-anything` 留在「本机」组，凑成了 2 个组。
+
+要一次选中整包：点「选择」→ 勾「全部 335 个」→ 点右侧 agent chip，
+等于组头 chip 的效果。
 
 实现方式是给这 335 条记录写 `library.json` 的 `from: "somnuszyf-debug/magpie-haiou-plugin"`，不写 `skillGroups`：
 Magpie 只会把「按来源」的组拆成上面那些分区，用户自建组会被拍平成一长条，
-所以组头用 `from` 而不是 `skillGroups`。只改数据，不改 Magpie 本体，升级也不丢。
+所以用 `from` 而不是 `skillGroups`。只改数据，不改 Magpie 本体，升级也不丢。
 
-组头文字就是 `from` 的值，也就是插件仓库名 `somnuszyf-debug/magpie-haiou-plugin`：
-Magpie 拿同一个字段既当组名、又当组头 GitHub 按钮的地址，写死为 `haiou` 会让按钮跳到
-`github.com/haiou`（装不了）。所以这里选按钮正确，组头显示仓库名。
+组头文字与组头 GitHub 按钮共用 `from` 这一个字段：写死为 `haiou` 会让按钮跳到
+`github.com/haiou`（那不是本插件，装不了）。现在填的是本插件仓库，
+组头一旦出现，文字就是仓库名、按钮打开
+`https://github.com/somnuszyf-debug/magpie-haiou-plugin`。
 
 想只给部分 agent：
 
