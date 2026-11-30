@@ -1,0 +1,156 @@
+{
+  "checked_at": "2026-10-20",
+  "tools": {
+    "rizin": {
+      "version": "v0.9.1",
+      "windows-x64": {
+        "url": "https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-windows-shared64-v0.9.1.zip",
+        "sha256": "45ffa004e26653eaee8d262b8e6eeae09402a7d319c1f20a2ba794bd6af1cc28",
+        "size": 11731171,
+        "executable": "rizin.exe",
+        "check": [
+          "-v"
+        ]
+      },
+      "linux-x64": {
+        "url": "https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz",
+        "sha256": "9102249a9f0b6319c5334a2e5cf8d9cc3f2035e1d3def027c41f6a90f647e8cf",
+        "size": 137626404,
+        "executable": "rizin",
+        "check": [
+          "-v"
+        ]
+      }
+    },
+    "radare2": {
+      "version": "6.2.4",
+      "windows-x64": {
+        "url": "https://github.com/radareorg/radare2/releases/download/6.2.4/radare2-6.2.4-w64.zip",
+        "sha256": "aa3454fd89e8a4ead450caff35a1d3919065744e7091540d4913a9487241799d",
+        "size": 13637072,
+        "executable": "radare2.exe",
+        "check": [
+          "-v"
+        ]
+      }
+    },
+    "nuclei": {
+      "version": "v3.11.1",
+      "windows-x64": {
+        "url": "https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_windows_amd64.zip",
+        "sha256": "bb6cb9ff8939b753f6fcab06fd30a15f5bc61d8382a597871334c007a85ff9d2",
+        "size": 46067128,
+        "executable": "nuclei.exe",
+        "check": [
+          "-version"
+        ]
+      },
+      "linux-x64": {
+        "url": "https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_linux_amd64.zip",
+        "sha256": "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6",
+        "size": 46148343,
+        "executable": "nuclei",
+        "check": [
+          "-version"
+        ]
+      },
+      "linux-arm64": {
+        "url": "https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_linux_arm64.zip",
+        "sha256": "8044e3d9768ba0a744b2872c1a87e813006f013da97ca9f50f7661a4203bec07",
+        "size": 41431918,
+        "executable": "nuclei",
+        "check": [
+          "-version"
+        ]
+      },
+      "macos-x64": {
+        "url": "https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_macOS_amd64.zip",
+        "sha256": "75c47ce11e9dbd4288a1c895ed85e3c4df9f4acb8237d6d178da6dccd1628f2a",
+        "size": 47219687,
+        "executable": "nuclei",
+        "check": [
+          "-version"
+        ]
+      },
+      "macos-arm64": {
+        "url": "https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_macOS_arm64.zip",
+        "sha256": "7d7e291addd1fc29a9bf8d089afe878a9799b20229cbea2fb1693fc40fd4c5f0",
+        "size": 43571292,
+        "executable": "nuclei",
+        "check": [
+          "-version"
+        ]
+      }
+    },
+    "capa": {
+      "version": "v10.0.0",
+      "windows-x64": {
+        "url": "https://github.com/mandiant/capa/releases/download/v10.0.0/capa-v10.0.0-windows.zip",
+        "sha256": "8712991044321dbb2a5b0d60f7a5327a50c9c30a295e7ddb5c1088cb17fb59df",
+        "size": 36108928,
+        "executable": "capa.exe",
+        "check": [
+          "--version"
+        ]
+      },
+      "linux-x64": {
+        "url": "https://github.com/mandiant/capa/releases/download/v10.0.0/capa-v10.0.0-linux.zip",
+        "sha256": "96cb5115f495024a478b0e9f9f77f9027058155589235fbd4c50e7382055fcca",
+        "size": 47594454,
+        "executable": "capa",
+        "check": [
+          "--version"
+        ]
+      },
+      "linux-arm64": {
+        "url": "https://github.com/mandiant/capa/releases/download/v10.0.0/capa-v10.0.0-linux-arm64.zip",
+        "sha256": "1da5512f75220c79e2f9f59609673af7329828f91b1d020ada60b859221d9793",
+        "size": 45791357,
+        "executable": "capa",
+        "check": [
+          "--version"
+        ]
+      },
+      "macos-x64": {
+        "url": "https://github.com/mandiant/capa/releases/download/v10.0.0/capa-v10.0.0-macos.zip",
+        "sha256": "566617317a46a7c7c215a2004d55cf0175a0a9ec31419dfeb6a0b4c2aff8b5da",
+        "size": 37210818,
+        "executable": "capa",
+        "check": [
+          "--version"
+        ]
+      },
+      "macos-arm64": {
+        "url": "https://github.com/mandiant/capa/releases/download/v10.0.0/capa-v10.0.0-macos-arm64.zip",
+        "sha256": "04a827aef9517da045403da6927721c6489263a4a7e3846cc7da05f745062b73",
+        "size": 35952584,
+        "executable": "capa",
+        "check": [
+          "--version"
+        ]
+      }
+    },
+    "ghidra": {
+      "version": "Ghidra_12.1.4_build",
+      "windows-x64": {
+        "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.4_build/ghidra_12.1.4_PUBLIC_20260921.zip",
+        "sha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db",
+        "size": 569649598,
+        "executable": "ghidraRun.bat",
+        "check": []
+      }
+    },
+    "jdk": {
+      "version": "21.0.12+101.0.LTS",
+      "windows-x64": {
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_windows_hotspot_21.0.12.1_1.zip",
+        "sha256": "f9d6e191ab098c0d416e7d588a24420a8621cd2f4720dab2459b8b7b2d2d8b4e",
+        "size": 205073461,
+        "executable": "java.exe",
+        "check": [
+          "-version"
+        ]
+      }
+    }
+  }
+}

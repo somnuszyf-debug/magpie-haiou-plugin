@@ -7,10 +7,11 @@
 //   node tools/library-edit.mjs --lib <library.json> --remove-skills <file>
 //
 // --remove-skills takes a text file with one skill name per line.
-// --remove-plugin removes the plugin entry and every skill it owns (the ones
-//   carrying "bundle": "<name>").
+// --remove-plugin removes the plugin entry and every skill, MCP server, hook
+//   and subagent it owns (the ones carrying "bundle": "<name>").
 //
-// Prints JSON: { removedSkills: [...], removedPlugin: <name>|null, skills, plugins }
+// Prints JSON: { removedSkills, removedMcp, removedHooks, removedSubagents,
+//   removedPlugin, skills, plugins, mcp }
 // The caller deletes the folders; this only touches the index.
 
 import fs from 'node:fs';
@@ -45,6 +46,9 @@ record.skills = Array.isArray(record.skills) ? record.skills : [];
 record.plugins = Array.isArray(record.plugins) ? record.plugins : [];
 
 const removedSkills = [];
+const removedMcp = [];
+const removedHooks = [];
+const removedSubagents = [];
 let removedPlugin = null;
 
 const pluginName = arg('remove-plugin');
@@ -62,6 +66,21 @@ if (pluginName && pluginName !== true) {
     else keep.push(skill);
   }
   record.skills = keep;
+
+  for (const [key, removed] of [
+    ['mcp', removedMcp],
+    ['hooks', removedHooks],
+    ['subagents', removedSubagents],
+  ]) {
+    if (!Array.isArray(record[key])) continue;
+    record[key] = record[key].filter((item) => {
+      if (item && item.bundle === pluginName) {
+        removed.push(item.name);
+        return false;
+      }
+      return true;
+    });
+  }
 }
 
 const skillsFile = arg('remove-skills');
@@ -89,7 +108,13 @@ if (skillsFile && skillsFile !== true) {
   }
 }
 
-if (removedSkills.length === 0 && !removedPlugin) {
+if (
+  removedSkills.length === 0 &&
+  removedMcp.length === 0 &&
+  removedHooks.length === 0 &&
+  removedSubagents.length === 0 &&
+  !removedPlugin
+) {
   console.log(JSON.stringify({ removedSkills: [], removedPlugin: null, changed: false }));
   process.exit(0);
 }
@@ -104,9 +129,13 @@ fs.writeFileSync(libPath, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
 console.log(
   JSON.stringify({
     removedSkills,
+    removedMcp,
+    removedHooks,
+    removedSubagents,
     removedPlugin,
     changed: true,
     skills: record.skills.length,
     plugins: record.plugins.length,
+    mcp: Array.isArray(record.mcp) ? record.mcp.length : 0,
   }),
 );

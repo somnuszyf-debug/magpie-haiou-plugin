@@ -259,7 +259,7 @@ function main() {
     name: 'magpie-haiou-plugin',
     version: pkgMeta.version,
     description:
-      '海鸥工坊 (Seagull Workshop) 全量技能：335 个技能目录（334 个正文逐字节保留 + 1 个 REA extras）。Building on github.com/haiou-666/Haiou-workshop.',
+      '海鸥工坊 (Seagull Workshop) 全量复刻：335 个技能目录（334 个正文逐字节保留 + 1 个 REA extras）与 REA 6.7.0 MCP 接入。Building on github.com/haiou-666/Haiou-workshop.',
     author: { name: 'haiou-magpie-plugin' },
     homepage: 'https://github.com/somnuszyf-debug/magpie-haiou-plugin',
     keywords: ['seagull', 'haiou', 'skills', 'magpie'],

@@ -84,7 +84,11 @@ if ($plugin.Count -eq 0) {
     return
 }
 $owned = @($record.skills | Where-Object { $_.PSObject.Properties['bundle'] -and $_.bundle -eq $pluginName })
-Write-Step "removing $($plugin[0].name) $($plugin[0].version) · $($owned.Count) skills"
+$ownedMcp = @()
+if ($record.PSObject.Properties['mcp']) {
+    $ownedMcp = @($record.mcp | Where-Object { $_.PSObject.Properties['bundle'] -and $_.bundle -eq $pluginName })
+}
+Write-Step "removing $($plugin[0].name) $($plugin[0].version) · $($owned.Count) skills · $($ownedMcp.Count) MCP"
 
 if (-not $PSCmdlet.ShouldProcess($backupRoot, 'move the plugin and its skills into a backup')) {
     Write-Warn2 'dry run: nothing changed'
@@ -94,6 +98,10 @@ if (-not $PSCmdlet.ShouldProcess($backupRoot, 'move the plugin and its skills in
 New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $backupRoot 'skills') | Out-Null
 Copy-Item -LiteralPath $libJson -Destination (Join-Path $backupRoot 'library.json') -Force
+$adoptFile = Join-Path $homeDir 'haiou-rea-adopt.json'
+if (Test-Path -LiteralPath $adoptFile) {
+    Copy-Item -LiteralPath $adoptFile -Destination (Join-Path $backupRoot 'haiou-rea-adopt.json') -Force
+}
 
 $moved = 0
 foreach ($skill in $owned) {
@@ -134,10 +142,6 @@ if ($LASTEXITCODE -ne 0) {
     }
     throw 'could not remove the plugin from library.json; the library was put back as it was'
 }
-
-# The group only held this plugin's skills, so it goes with them.
-& node (Join-Path $Source 'tools\group-skills.mjs') --lib $libJson --group 'haiou' --remove | Out-Null
-if ($LASTEXITCODE -ne 0) { Write-Warn2 'could not take the haiou group out of library.json' }
 
 if (-not $KeepInstructions) {
     $backupsDir = Join-Path $homeDir 'backups'
@@ -195,5 +199,6 @@ $after = Get-Content -LiteralPath $libJson -Raw | ConvertFrom-Json
 # magpie drops a key entirely when it becomes empty, so read these defensively.
 $pluginCount = if ($after.PSObject.Properties['plugins']) { @($after.plugins).Count } else { 0 }
 $skillCount = if ($after.PSObject.Properties['skills']) { @($after.skills).Count } else { 0 }
-Write-Ok "plugins $pluginCount · skills $skillCount"
+$mcpCount = if ($after.PSObject.Properties['mcp']) { @($after.mcp).Count } else { 0 }
+Write-Ok "plugins $pluginCount · skills $skillCount · MCP $mcpCount"
 Write-Ok "everything removed is in $backupRoot"

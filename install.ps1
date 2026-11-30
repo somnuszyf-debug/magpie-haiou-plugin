@@ -11,7 +11,7 @@
   Usage:
     .\install.ps1                       # every agent this computer has, instructions, sync
     .\install.ps1 -Agents codex,claude  # only those agents
-    .\install.ps1 -SkillsOnly           # skip the shared instructions
+    .\install.ps1 -SkillsOnly           # skills and REA MCP only, skip the shared instructions
     .\install.ps1 -NoSync               # import only, do not write into agents
     .\install.ps1 -FromGit              # import from this repo's git origin, not the folder
     .\install.ps1 -FromGit -GitUrl <u>  # …from a specific address
@@ -237,6 +237,43 @@ if (-not $SkillsOnly) {
     }
 }
 
+# ---- REA, the MCP server 海鸥工坊 installs -----------------------------------
+
+# 海鸥's REA integration writes an `rea` MCP server into each client. When this
+# computer already has one (made by 海鸥, not by an earlier run of this
+# plugin), keep its runtime path and environment for the plugin's launcher and
+# take the old entry out, so the plugin's own `rea` can keep that name.
+$adoptFile = Join-Path $homeDir 'haiou-rea-adopt.json'
+$reaExisting = $null
+try {
+    $shown = Invoke-Magpie @('library', 'mcp', 'show', 'rea')
+    if ($shown) { $reaExisting = ($shown | Out-String | ConvertFrom-Json) }
+}
+catch { $reaExisting = $null }
+
+if ($reaExisting) {
+    $owner = $reaExisting.PSObject.Properties['bundle']
+    if (-not $owner -or $owner.Value -ne $pluginName) {
+        Write-Step 'taking over the REA MCP server this computer already has'
+        $entry = @($reaExisting.args) |
+            Where-Object { $_ -match 'rea-agents[\\/]scripts[\\/]rea\.mjs$' } |
+            Select-Object -First 1
+        $adopt = [ordered]@{ entry = $entry; command = $reaExisting.command; env = $reaExisting.env }
+        if ($PSCmdlet.ShouldProcess($adoptFile, 'keep the existing REA runtime for the plugin')) {
+            New-Item -ItemType Directory -Force -Path (Split-Path $adoptFile) | Out-Null
+            $adopt | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $adoptFile -Encoding UTF8
+            Invoke-Magpie @('library', 'mcp', 'rm', 'rea') | ForEach-Object { Write-Ok $_ }
+            Write-Ok "existing REA entry saved to $adoptFile"
+        }
+    }
+}
+
+if ($PSCmdlet.ShouldProcess($Source, 'prepare the pinned REA runtime')) {
+    Write-Step 'preparing the pinned REA runtime'
+    & node (Join-Path $Source 'rea\launcher.mjs') --prepare
+    if ($LASTEXITCODE -ne 0) { throw 'could not prepare the REA runtime' }
+}
+
 # ---- import ----------------------------------------------------------------
 
 $agentArg = @()
@@ -309,6 +346,18 @@ if ($PSCmdlet.ShouldProcess($libJson, "put every $pluginName skill under the rep
     & node (Join-Path $Source 'tools\group-skills.mjs') --lib $libJson --plugin $pluginName |
         ForEach-Object { Write-Ok $_ }
     if ($LASTEXITCODE -ne 0) { throw 'could not group the skills in library.json' }
+}
+
+if (-not $WhatIfPreference) {
+    $afterImport = Get-Content -LiteralPath $libJson -Raw | ConvertFrom-Json
+    $reaNow = @($afterImport.mcp | Where-Object {
+        $owner = $_.PSObject.Properties['bundle']
+        $owner -and $owner.Value -eq $pluginName -and $_.name -eq 'rea'
+    })
+    if ($reaNow.Count -eq 0) {
+        throw "the plugin's rea MCP server did not reach the library under the name rea; .mcp.json was not read or an existing rea entry was not taken over"
+    }
+    Write-Ok "REA MCP server $($reaNow[0].name) registered for $(@($reaNow[0].agents) -join ', ')"
 }
 
 if (-not $SkillsOnly) {

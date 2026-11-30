@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/morluto/rea",
+  "package": "rea-agents",
+  "version": "6.7.0",
+  "integrity": "sha512-yhIx2ioJYYT1C/tONfYeitC6LhnKmCh+ZwRUOgYuhSc733lGhkkt73zhug9WmLgxoMdKuqIYGCoBfD4fXkOhFw==",
+  "checked_at": "2026-10-20",
+  "install_policy": "npm ci --ignore-scripts --omit=optional; no global package or client installation",
+  "package_lock_sha256": "289350f5e71abdb6034cafc1b572ba10215175faaae333884708238a68d76d65"
+}

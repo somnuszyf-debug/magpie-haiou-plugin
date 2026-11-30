@@ -1,7 +1,8 @@
 # 海鸥工坊 → Magpie 全量插件
 
-把 [海鸥工坊（Seagull Workshop）](https://github.com/haiou-666/Haiou-workshop) 的**全部**技能，
-装进 [Magpie](https://github.com/rtk-ai/magpie) 的 Library，让本机所有 agent 共享。
+把 [海鸥工坊（Seagull Workshop）](https://github.com/haiou-666/Haiou-workshop) 的**全部**技能、
+共享指令和 REA MCP 接入，装进 [Magpie](https://github.com/rtk-ai/magpie) 的 Library，
+让本机所有 agent 共享。
 
 **一个技能都没少，一个字都没删。** 详见 [零删减证明](#零删减证明)。
 
@@ -26,7 +27,7 @@ cd magpie-haiou-plugin
 所以按文件夹安装（能装、能同步，但不记录 git 来源）；用 `git clone` 下来的文件夹
 会自动按 git 来源安装，后续能检测到本仓库的新提交。
 
-前置：Windows PowerShell 5.1 或更高、Node.js 18+、git。
+前置：Windows PowerShell 5.1 或更高、Node.js 22.19+（22.x）、24.11+（24.x）或 26+（REA 6.7.0 的要求）、git。
 Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magpie <路径>`。
 
 ---
@@ -36,6 +37,7 @@ Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magp
 | 内容 | 数量 | 落在哪 |
 |---|---|---|
 | 技能目录 | 335 | `library/skills/<名字>/`，再由 Magpie 分发到各 agent |
+| REA MCP | 1 个 `rea`，207 个工具 | `library.json` 里的 MCP 条目，程序由插件内的 `rea/launcher.mjs` 启动 |
 | 共享指令 | 1 份 | `library/instructions.md`，由 4 个 agent 共享 |
 | 上游溯源 | 335 个 SKILL.md 的哈希与逐文件清单 | `upstream.json` |
 
@@ -50,8 +52,24 @@ Magpie CLI 默认从 `D:\devtool\magpie\magpie.com` 找，找不到就加 `-Magp
 因此它和其余技能同属一个组头、能被一次全选、能分发给任何 agent；
 本机原先那条没有 bundle 的同名副本会在安装时进备份并被插件副本替换。
 
+海鸥工坊安装的 **REA MCP 也一并复刻**：插件带 `.mcp.json` 和固定版本的
+`rea-agents@6.7.0` 启动器，导入后 Library 里会有一条名为 `rea` 的 MCP 服务器。
+本机原来已有海鸥装的 REA 时，`install.ps1` 会先接管它的运行时和
+`GHIDRA_INSTALL_DIR` / `JAVA_HOME` / `REA_RIZIN_COMMAND`，再让插件继续使用原名 `rea`，
+不会重复下载，也不会变成 `magpie-haiou-plugin-rea`。
+
+干净机器第一次安装或第一次启动 REA 时，会按插件的 `package-lock.json` 执行
+`npm ci`，把运行时装到 `%LOCALAPPDATA%\magpie-haiou\rea\6.7.0`（约 114 MB）。
+
 默认分发给 `claude`、`claude-desktop`、`codex`、`dsh`、`workbuddy`；
 共享指令给 `claude`、`codex`、`dsh`、`workbuddy`（`claude-desktop` 的指令存在它自己的账号设置里，Magpie 会拒绝）。
+开着 Magpie 的 MCP 路由时，这些 agent 通过 `magpie` 路由调用 REA；
+Claude Desktop 不支持路由，它的配置里会保留一条直接的 `rea` 条目。
+
+如果只在 Magpie 的插件页导入仓库或文件夹，Magpie 会装好 335 个技能和 `rea` MCP；
+但**当前 Magpie 插件格式没有“共享指令”这一项**，所以两份海鸥指令
+（`AGENTS.md` + `system-prompt.md`）仍要由 `install.ps1` 写入，
+或在 Magpie 的“指令”页手工设置。`install.ps1` 还会处理旧 REA 接管和 agent 分发。
 
 335 个技能在 Library 页仍是
 `competition / ctf / hunt / offensive / recon / reverse / seagull / wordpress / wp / 其他`
@@ -78,7 +96,7 @@ Magpie 只会把「按来源」的组拆成上面那些分区，用户自建组�
 
 ```powershell
 .\install.ps1 -Agents codex,claude
-.\install.ps1 -SkillsOnly        # 只装技能，不碰共享指令
+.\install.ps1 -SkillsOnly        # 装技能和 REA MCP，不碰共享指令
 .\install.ps1 -WhatIf            # 只打印计划，什么都不改
 ```
 
@@ -205,6 +223,7 @@ node tools\selftest.mjs                                 # 更新检查的三条�
 | 文件总数 | 928 |
 | 与二进制逐字节一致 | 919 |
 | 仅差 frontmatter `name:` 一行 | 2 |
+| REA extras（来自 `rea-agents@6.7.0`） | 7 |
 
 那 2 个不是删改正文，是**目录名和 frontmatter 对不上**——Magpie 用目录名识别技能，
 不改就会在列表里显示成别的名字：
@@ -242,7 +261,7 @@ node tools\selftest.mjs                                 # 更新检查的三条�
 ## 卸载
 
 ```powershell
-.\uninstall.ps1                  # 插件 + 技能进备份，恢复装之前的共享指令
+.\uninstall.ps1                  # 插件 + 技能 + REA MCP 移除，恢复装之前的共享指令
 .\uninstall.ps1 -KeepInstructions
 .\uninstall.ps1 -WhatIf          # 先演练
 ```
@@ -251,14 +270,18 @@ Magpie 没有 `library plugin rm`，所以卸载是「改 `library.json` + 把�
 如果改索引失败，脚本会把目录**原样挪回去**——因为「目录没了但索引还在」会让所有 agent 的软链全断。
 
 `reverse-engineer-anything` 已作为本插件的 extras 技能（第 335 个）安装，卸载会一起进备份。
+插件注册的 `rea` MCP 条目也会从 `library.json` 和各个 agent 里移除；
+已下载的 REA 运行时留在缓存目录，下一次安装可以直接复用。
 
 ---
 
 ## 目录结构
 
 ```text
+.mcp.json                    Magpie 读取的 REA MCP 清单
 .claude-plugin/plugin.json   Magpie 认的插件清单
 skills/<名字>/SKILL.md       335 个技能（334 个正文逐字节来自上游 + 1 个 extras）
+rea/                         REA 6.7.0 锁定清单、启动器、许可证和工具清单
 instructions/
   AGENTS.md                  payload\codex\AGENTS.md，原样
   system-prompt.md           payload\codex\system-prompt.md，原样
