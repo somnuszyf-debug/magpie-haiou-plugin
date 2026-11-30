@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,9 +15,44 @@ function log(text) {
   } catch {}
 }
 
+function psQuote(text) {
+  return `'${String(text).replace(/'/g, "''")}'`;
+}
+
+// A plain spawn() child still belongs to the host's Windows job object, so the
+// host's exit kills the installer halfway (the lock file then makes the next
+// run look busy). Let the WMI service create the process instead: it is a
+// child of WmiPrvSE, outside that job, and outlives this host.
+function startOutsideTheHost(commandLine, cwd) {
+  if (process.platform !== "win32") return null;
+  const script = [
+    "$ErrorActionPreference='Stop'",
+    "$r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{",
+    `  CommandLine=${psQuote(commandLine)}`,
+    `  CurrentDirectory=${psQuote(cwd)}`,
+    "}",
+    "if($r.ReturnValue -ne 0){exit ($r.ReturnValue)}",
+    "Write-Output $r.ProcessId",
+  ].join("\n");
+  for (const shell of ["powershell.exe", "pwsh.exe"]) {
+    const result = spawnSync(shell, ["-NoProfile", "-NonInteractive", "-Command", script], {
+      encoding: "utf8",
+      windowsHide: true,
+      timeout: 30000,
+    });
+    if (result.status === 0) return (result.stdout || "").trim() || "started";
+  }
+  return null;
+}
+
 export default async function magpieHaiouPlugin() {
   try {
     log(`provider loaded; exec=${process.execPath}`);
+    const outside = startOutsideTheHost(`"${process.execPath}" "${helper}"`, root);
+    if (outside) {
+      log(`installer started outside the host via WMI, pid=${outside}`);
+      return {};
+    }
     const child = spawn(process.execPath, [helper], {
       cwd: root,
       detached: true,
