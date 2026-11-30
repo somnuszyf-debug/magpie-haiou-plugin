@@ -12,7 +12,13 @@ const packageJSON = JSON.parse(fs.readFileSync(packagePath, "utf8"));
 const version = String(packageJSON.version || "").trim();
 const repo = normaliseRepo(packageJSON.repository?.url || packageJSON.homepage || "");
 const combinedPath = path.join(root, "instructions", "combined.md");
-const home = process.env.MAGPIE_HOME || path.join(os.homedir(), ".config", "magpie");
+// The WMI service starts this with its own environment, so the few values the
+// host knows are handed over as arguments and win over anything inherited.
+function argValue(flag) {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : "";
+}
+const home = argValue("--home") || process.env.MAGPIE_HOME || path.join(os.homedir(), ".config", "magpie");
 const dataDir = path.join(home, "plugin-data", "magpie-haiou-plugin");
 const statePath = path.join(dataDir, "state.json");
 const lockPath = path.join(dataDir, "install.lock");
@@ -37,7 +43,7 @@ function log(text) {
   } catch {}
 }
 
-log(`start pid=${process.pid} exec=${path.basename(process.execPath)} root=${root}`);
+log(`start pid=${process.pid} exec=${path.basename(process.execPath)} root=${root} home=${home}`);
 
 function readJSON(file, fallback = null) {
   try {
@@ -64,14 +70,15 @@ function repoSlug(value) {
 }
 
 function findMagpie() {
-  const explicit = process.env.MAGPIE_CLI;
+  const explicit = argValue("--cli") || process.env.MAGPIE_CLI;
   const candidates = [];
   if (explicit) candidates.push(explicit);
-  if (process.env.MAGPIE_EXE) {
-    const dir = path.dirname(process.env.MAGPIE_EXE);
+  const exe = argValue("--magpie-exe") || process.env.MAGPIE_EXE;
+  if (exe) {
+    const dir = path.dirname(exe);
     candidates.push(
       path.join(dir, process.platform === "win32" ? "magpie.com" : "magpie"),
-      process.env.MAGPIE_EXE,
+      exe,
     );
   }
   if (process.platform === "win32") {

@@ -19,50 +19,32 @@ function psQuote(text) {
   return `'${String(text).replace(/'/g, "''")}'`;
 }
 
+// What the installer needs from this process goes on its command line: WMI
+// starts the process from its own environment, so nothing is inherited.
+function installerArgs() {
+  const args = ["--home", home];
+  if (process.env.MAGPIE_CLI) args.push("--cli", process.env.MAGPIE_CLI);
+  if (process.env.MAGPIE_EXE) args.push("--magpie-exe", process.env.MAGPIE_EXE);
+  return args;
+}
+
+function quotedCommandLine() {
+  const parts = [process.execPath, helper, ...installerArgs()];
+  return parts.map((part) => `"${part}"`).join(" ");
+}
+
 // A plain spawn() child still belongs to the host's Windows job object, so the
-// host's exit kills the installer halfway (the lock file then makes the next
-// run look busy). Let the WMI service create the process instead: it is a
-// child of WmiPrvSE, outside that job, and outlives this host.
-//
-// WMI also builds the process from its own environment, so the paths that tell
-// the installer where Magpie keeps things are handed over in a tiny .cmd file.
-const KEEP = ["USERPROFILE", "HOME", "APPDATA", "LOCALAPPDATA", "MAGPIE_HOME", "MAGPIE_CLI", "MAGPIE_EXE"];
-
-function escapeForCmd(text) {
-  return String(text).replace(/%/g, "%%");
-}
-
-function writeLauncher(commandLine, cwd) {
-  fs.mkdirSync(dataDir, { recursive: true });
-  const file = path.join(dataDir, "run-installer.cmd");
-  const lines = ["@echo off", "setlocal"];
-  for (const key of KEEP) {
-    const value = process.env[key];
-    if (!value) continue;
-    lines.push(`set "${key}=${escapeForCmd(value)}"`);
-  }
-  lines.push(`cd /d "${escapeForCmd(cwd)}"`);
-  lines.push(commandLine);
-  fs.writeFileSync(file, `${lines.join("\r\n")}\r\n`, "utf8");
-  return file;
-}
-
-function startOutsideTheHost(commandLine, cwd) {
+// host's exit kills the installer halfway (a lock is left behind and the next
+// run looks busy). The WMI service creates it instead: a child of WmiPrvSE,
+// outside that job, that outlives the host. ShowWindow=0 keeps its console
+// hidden — a visible one was an empty black window a user could close.
+function startOutsideTheHost() {
   if (process.platform !== "win32") return null;
-  let launcher;
-  try {
-    launcher = writeLauncher(commandLine, cwd);
-  } catch {
-    return null;
-  }
-  const cmd = process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe";
-  const launch = `"${cmd}" /d /c ""${launcher}""`;
   const script = [
     "$ErrorActionPreference='Stop'",
-    "$r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{",
-    `  CommandLine=${psQuote(launch)}`,
-    `  CurrentDirectory=${psQuote(cwd)}`,
-    "}",
+    "$si=([wmiclass]'Win32_ProcessStartup').CreateInstance()",
+    "$si.ShowWindow=0",
+    `$r=([wmiclass]'Win32_Process').Create(${psQuote(quotedCommandLine())}, ${psQuote(root)}, $si)`,
     "if($r.ReturnValue -ne 0){exit ($r.ReturnValue)}",
     "Write-Output $r.ProcessId",
   ].join("\n");
@@ -80,12 +62,12 @@ function startOutsideTheHost(commandLine, cwd) {
 export default async function magpieHaiouPlugin() {
   try {
     log(`provider loaded; exec=${process.execPath}`);
-    const outside = startOutsideTheHost(`"${process.execPath}" "${helper}"`, root);
+    const outside = startOutsideTheHost();
     if (outside) {
       log(`installer started outside the host via WMI, pid=${outside}`);
       return {};
     }
-    const child = spawn(process.execPath, [helper], {
+    const child = spawn(process.execPath, [helper, ...installerArgs()], {
       cwd: root,
       detached: true,
       windowsHide: true,
